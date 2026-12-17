@@ -66,7 +66,11 @@ for (const [name, { html, ids }] of routes) {
 for (const [page, control] of [['merit', 'fp-strike'], ['fortune', 'fp-save']]) {
   const { html, ids } = routes.get(page + '/')
   assert(ids.has('fan-play') && ids.has(control), page)
-  assert(html.includes('href="/css/fan-play.css"'), page)
+  assert(html.includes('href="/css/fan-play.css?v='), page)
+  const start = html.indexOf('<script data-pjax id="fan-play-init">')
+  assert(start > html.indexOf('id="fan-play"') && start < html.indexOf('src="/js/utils.js"'), page)
+  assert.match(html, /\/js\/fan-play\.js\?v=[a-f0-9]{12}/)
+  assert.match(html, /\/js\/fan-signs\.js\?v=[a-f0-9]{12}/)
   assert(read('index.html').includes('href="/' + page + '/"'), page)
 }
 assert(!read('index.html').includes('/css/fan-play.css'))

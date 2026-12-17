@@ -138,11 +138,13 @@ function merit(panel, store) {
   return () => paint()
 }
 
-export async function mount(panel, signal) {
+export async function mount(panel, signal, deckURL) {
+  // A homepage already open during deployment may still run the old loader.
+  if (!deckURL && panel.dataset.started) return
   const kind = panel.dataset.game
   const store = record(kind, panel)
   const time = panel.querySelector('time')
-  const deck = kind === 'fortune' ? await import('/js/fan-signs.js') : null
+  const deck = kind === 'fortune' ? await import(deckURL || '/js/fan-signs.js') : null
   if (signal.aborted) return
   const update = deck ? fortune(panel, store, signal, deck) : merit(panel, store)
   let timer

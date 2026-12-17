@@ -45,30 +45,3 @@
     if (event.key === 'Escape') closeQR()
   })
 })()
-
-// Load the games only when entering a play page, including PJAX navigation.
-;(() => {
-  let session
-  async function enter() {
-    session?.abort()
-    const panel = document.getElementById('fan-play')
-    if (!panel) return
-    session = new AbortController()
-    const { signal } = session
-    try {
-      const { mount } = await import('/js/fan-play.js')
-      if (!signal.aborted && panel.isConnected) await mount(panel, signal)
-    } catch (error) {
-      if (signal.aborted) return
-      const hint = panel.querySelector('.fp-hint')
-      const retry = document.createElement('button')
-      retry.type = 'button'
-      retry.textContent = '加载遇到问题，点击重新打开'
-      retry.onclick = () => location.reload()
-      hint.replaceChildren(retry)
-      console.error(error)
-    }
-  }
-  document.addEventListener('pjax:complete', enter)
-  enter()
-})()
