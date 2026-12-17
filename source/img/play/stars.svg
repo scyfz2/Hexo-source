@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 330" fill="#ffe7ac">
+  <defs>
+    <path id="s" d="M0-8Q.4-.7 5 0 .5.5 0 8-.7.6-5 0-.4-.7 0-8"/>
+    <g id="dust">
+      <circle cx="10" cy="27" r="1"/><circle cx="65" cy="47" r=".7"/>
+      <circle cx="92" cy="62" r="1.3"/><circle cx="138" cy="54" r=".85"/>
+      <circle cx="185" cy="8" r=".8"/><circle cx="150" cy="24" r="1"/>
+      <circle cx="47" cy="104" r="1.15"/><circle cx="102" cy="118" r=".74"/>
+      <circle cx="156" cy="89" r="1.32"/><circle cx="169" cy="101" r=".72"/>
+      <circle cx="28" cy="65" r=".7"/><circle cx="13" cy="92" r="1"/>
+    </g>
+  </defs>
+  <use href="#s" x="59" y="52"/>
+  <use href="#s" x="322" y="242"/>
+  <use href="#s" transform="translate(196 138)scale(.65)"/>
+  <use href="#s" transform="translate(23 251)scale(.52)"/>
+  <use href="#s" transform="translate(368 86)scale(.84)"/>
+  <use href="#dust" opacity=".72"/><use href="#dust" opacity=".54" transform="translate(238 13)rotate(12)"/>
+  <use href="#dust" opacity=".31" transform="translate(360 298)rotate(-170)"/>
+  <use href="#dust" opacity=".45" transform="translate(73 208)rotate(5)"/>
+  <use href="#dust" opacity=".74" transform="translate(397 295)rotate(-110)"/>
+  <use href="#dust" opacity=".45" transform="translate(69 118)rotate(48)"/>
+</svg>

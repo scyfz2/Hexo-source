@@ -3,6 +3,9 @@ menu:
     归档: /archives/ || anzhiyu-icon-box-archive
     分类: /categories/ || anzhiyu-icon-shapes
     标签: /tags/ || anzhiyu-icon-tags
+  好玩:
+    赛博功德箱: /merit/ || anzhiyu-icon-heartbeat
+    赛博抽签: /fortune/ || anzhiyu-icon-moon
   我的:
     关于我: /about/ || anzhiyu-icon-paper-plane
     相册集: /album/ || anzhiyu-icon-images
@@ -1201,7 +1204,7 @@ rightClickMenu:
 
 # 首页随便逛逛people模式 而非技能点模式，关闭后为技能点模式需要配置creativity.yml
 peoplecanvas:
-  enable: true
+  enable: false
   img: https://upload-bbs.miyoushe.com/upload/2024/07/27/125766904/ba62475f396df9de3316a08ed9e65d86_5680958632268053399..png
 
 # 动效

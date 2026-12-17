@@ -63,6 +63,18 @@ for (const [name, { html, ids }] of routes) {
   }
 }
 
+for (const [page, control] of [['merit', 'fp-strike'], ['fortune', 'fp-save']]) {
+  const { html, ids } = routes.get(page + '/')
+  assert(ids.has('fan-play') && ids.has(control), page)
+  assert(html.includes('href="/css/fan-play.css"'), page)
+  assert(read('index.html').includes('href="/' + page + '/"'), page)
+}
+assert(!read('index.html').includes('/css/fan-play.css'))
+assert(read('index.html').includes('src="/js/fan-melon.js"'))
+assert(routes.get('merit/').ids.has('mallet') && routes.get('merit/').ids.has('fish'))
+assert.equal((read('fortune/index.html').match(/aria-label="选[^"]+的签"/g) || []).length, 3)
+for (const file of ['fan-play.js', 'fan-signs.js']) assert(fs.existsSync(path.join(root, 'js', file)), file)
+for (const art of ['lake', 'stars', 'card-back']) assert(read('img/play/' + art + '.svg').includes('<svg'), art)
 assert(read('comments/index.html').includes("path: '/',"))
 assert(read('robots.txt').includes('Sitemap: ' + new URL('sitemap.xml', home).href))
 const entries = (file, pattern) => new Set(Array.from(read(file).matchAll(pattern), m => route(new URL(decode(m[1])))))
@@ -70,5 +82,5 @@ for (const file of ['rss.xml', 'atom.xml']) assert(!fs.existsSync(path.join(root
 assert.deepEqual(entries('sitemap.xml', /<loc>([^<]+)<\/loc>/g), indexed)
 const results = new Set(JSON.parse(read('search.json')).map(item => route(new URL(item.path, home))))
 for (const name of results) assert(indexed.has(name), name)
-for (const name of [...articles, 'comments/', 'about/']) assert(results.has(name), name)
+for (const name of [...articles, 'comments/', 'about/', 'merit/', 'fortune/']) assert(results.has(name), name)
 console.log(`Checked ${routes.size} pages, ${anchors} anchors, ${articles.size} articles and ${results.size} search results.`)

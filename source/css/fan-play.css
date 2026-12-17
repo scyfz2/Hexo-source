@@ -1,0 +1,174 @@
+body:has(#fan-play) canvas.fireworks { display: none; }
+
+/* Loaded with the two play pages, and removed with their PJAX container. */
+#content-inner:has(#fan-play) { max-width: 1100px; }
+#content-inner #page:has(#fan-play) {
+  --fp-title: #ffedc3;
+  --fp-gold: #f7ce89;
+  --fp-serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
+  --fp-head: 55px;
+  --fp-height: clamp(600px, 100svh - 158px, 728px);
+  position: relative; padding: 0 !important; overflow: hidden; border: none;
+  background: #13172e; border-radius: 22px; box-shadow: 0 16px 46px #15173522;
+}
+#page:has(#fan-play) h1.page-title {
+  position: absolute; z-index: 1; inset: var(--fp-head) 0 auto;
+  margin: 0; text-align: center; color: var(--fp-title); pointer-events: none;
+  font: 700 clamp(32px, 4vw, 44px)/1.35 var(--fp-serif);
+  letter-spacing: .14em; text-shadow: 0 0 35px #ffcf7c45;
+}
+#page:has(#fan-play) h1.page-title::before, #page:has(#fan-play) h1.page-title::after {
+  content: "✦"; display: inline-block; vertical-align: middle;
+  margin: 0 22px; font: 20px/1 Georgia, serif; color: var(--fp-gold);
+}
+#fan-play {
+  position: relative; isolation: isolate; display: flex; flex-direction: column;
+  min-height: var(--fp-height); padding: calc(var(--fp-head) + 70px) 0 0;
+  color: #f1ebff; text-align: center; font-size: 16px; line-height: 1.6; letter-spacing: .04em;
+  background: radial-gradient(ellipse at 50% 58%, #9d697e52, transparent 55%),
+    linear-gradient(#10162e 0%, #262550 37%, #534475 55%, #ca8795 72%, #e7ae9d 78%, #14182f 80%);
+}
+#fan-play[data-game="fortune"] {
+  background: radial-gradient(ellipse at 50% 58%, #996ece59, transparent 53%),
+    linear-gradient(#11132d 0%, #282455 38%, #58447f 57%, #b582a7 73%, #e7ae9d 78%, #14182f 80%);
+}
+#fan-play::before, #fan-play::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+}
+#fan-play::before {
+  background: url("/img/play/stars.svg") center top / 436px 330px repeat;
+  mask-image: radial-gradient(ellipse 30% 19% at 50% 16%, transparent 55%, #0006 100%), linear-gradient(black, #000a 45%, transparent 75%);
+  mask-composite: intersect;
+}
+#fan-play::after {
+  background: linear-gradient(to top, #0e132b 0%, #11162df2 9%, #11162d99 17%, transparent 32%),
+    url("/img/play/lake.svg") center bottom / 100% 54% no-repeat;
+}
+#fan-play [hidden] { display: none !important; }
+#fan-play button {
+  position: relative; margin: 0; padding: 0; border: none; color: inherit; font: inherit;
+  appearance: none; background: none; cursor: pointer; touch-action: manipulation;
+  user-select: none; -webkit-tap-highlight-color: transparent; transition: none;
+}
+#fan-play :is(a, button):focus-visible { outline: 2px solid var(--fp-gold); outline-offset: 4px; }
+#fan-play button:disabled { cursor: wait; }
+#fan-play .fp-top, #fan-play .fp-foot {
+  display: flex; justify-content: space-between; align-items: center; padding: 0 30px;
+  color: #d2cde4; font-size: 14px;
+}
+#fan-play .fp-top { position: absolute; inset: 19px 0 auto; height: 42px; }
+#fan-play .fp-top time { font-variant-numeric: tabular-nums; }
+#fan-play .fp-control {
+  display: inline-flex; gap: 7px; align-items: center; justify-content: center;
+  border: 1px solid #fff4d939; border-radius: 40px; padding: 0 15px; height: 40px; color: #fff1cf;
+  background: #ffffff09;
+}
+#fan-play .fp-control:hover { border-color: var(--fp-gold); background: #ffffff17; }
+#fp-sound[aria-pressed="true"] .fp-mute, #fp-sound[aria-pressed="false"] .fp-wave { display: none; }
+#fan-play .fp-foot { min-height: 69px; margin-top: 6px; color: #b6b4d1; font-size: 13px; }
+#fan-play .fp-foot a {
+  background: none !important; border: none !important; padding: 10px 0 10px 8px !important; white-space: nowrap;
+  display: inline-flex; gap: 8px; align-items: center; font-size: 15px; color: var(--fp-title) !important; font-weight: 500;
+}
+#fan-play .fp-foot a span { transition: transform .18s; }
+#fan-play .fp-foot a:hover span { transform: translateX(4px); }
+#fan-play .fp-hint {
+  position: relative; z-index: 1; min-height: 28px; padding: 0 16px; font-size: 16px;
+  letter-spacing: .09em; color: #fff4d7; text-shadow: 0 1px 3px #10162e, 0 0 12px #10162e;
+}
+#fan-play .fp-stage {
+  position: relative; flex: 1; display: grid; place-items: center; min-height: 0;
+}
+#fan-play .fp-score {
+  display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 6px;
+  font-size: 15px; color: #ddd6f4; font-variant-numeric: tabular-nums;
+}
+#fan-play .fp-score div { display: flex; align-items: center; gap: 10px; }
+#fan-play .fp-score div + div::before { content: ""; height: 18px; width: 1px; background: #ffe9b441; margin-right: 14px; }
+#fan-play .fp-score b { font: 500 34px/1.2 Georgia, serif; color: var(--fp-gold); letter-spacing: 0; }
+#fan-play #fp-strike {
+  width: min(90%, calc((var(--fp-height) - 288px) * 1.33), 500px);
+  aspect-ratio: 4/3; border-radius: 40%; isolation: isolate;
+}
+#fp-strike svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+#fp-strike #mallet { transform-box: view-box; transform-origin: 429px 143px; }
+#fp-strike #fish { transform-origin: 225px 318px; }
+#fp-strike .fp-aura {
+  position: absolute; z-index: -1; height: 94%; aspect-ratio: 1; top: 49%; left: 48%;
+  transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid #ffd19954;
+  box-shadow: 0 0 0 9px #ffd4970b, inset 0 0 50px #ffb55225;
+  background: radial-gradient(#ffdc7c99, #f4914f30 60%, #ffc76e12);
+}
+#fp-strike .fp-aura::before {
+  content: ""; position: absolute; inset: -10px; border-radius: 50%;
+  border: 1px dashed #ffcf9547; transform: rotate(20deg);
+}
+#fan-play .fp-notes { position: absolute; inset: 0; pointer-events: none; }
+#fan-play .fp-notes span {
+  position: absolute; top: 31%; left: 50%; padding: 3px 6px; color: #fff2c5; white-space: nowrap;
+  text-shadow: 0 1px 4px #4d280a, 0 0 10px #42204e; font-size: clamp(16px, 2.4vw, 24px); font-weight: 650;
+}
+#fp-prompt { font-size: 16px; letter-spacing: .12em; color: #ded6f1; }
+#fan-play .fp-deck {
+  display: flex; align-items: center; justify-content: center;
+  gap: min(3.8vw, 43px); width: 100%; padding: 18px 0 48px; perspective: 1300px;
+}
+#fan-play .fp-deck button {
+  width: min(25%, calc((var(--fp-height) - 354px) * .6667), 201px);
+  aspect-ratio: 2/3; border-radius: 7%; transform: rotate(var(--angle, 0deg)) translateY(var(--drop, 0px));
+}
+#fan-play .fp-deck button:first-child { --angle: -11deg; --drop: 28px; }
+#fan-play .fp-deck button:last-child { --angle: 11deg; --drop: 28px; }
+#fan-play .fp-deck button span {
+  display: block; position: absolute; inset: 0;
+  background: url("/img/play/card-back.svg") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 14px 13px #0b092e73); transition: transform .28s, filter .28s;
+}
+@media (hover:hover) {
+  #fan-play .fp-deck button:is(:hover, :focus-visible) span {
+    transform: translateY(-14px) scale(1.04);
+    filter: drop-shadow(0 0 13px #ffcd7677) drop-shadow(0 15px 12px #10082f88);
+  }
+}
+#fan-play #fp-result {
+  width: min(88%, calc((var(--fp-height) - 253px) * .685), 312px); margin: 12px auto; outline: none;
+}
+#fan-play #fp-result img {
+  width: 100%; height: auto; border-radius: 5%; margin: 0; box-shadow: 0 10px 30px #0d0d3480;
+  user-select: none; -webkit-touch-callout: default; cursor: auto;
+}
+@media (max-width: 768px) {
+  #content-inner:has(#fan-play) { padding: 12px; }
+  #content-inner #page:has(#fan-play) {
+    --fp-head: 80px; --fp-height: clamp(532px, 100svh - 112px, 720px);
+    border-radius: 18px;
+  }
+  #page:has(#fan-play) h1.page-title { font-size: clamp(26px, 7.7vw, 36px); }
+  #page:has(#fan-play) h1.page-title::before, #page:has(#fan-play) h1.page-title::after { font-size: 14px; margin: 0 11px; }
+  #fan-play { padding-top: calc(var(--fp-head) + 57px); }
+  #fan-play .fp-top, #fan-play .fp-foot { padding-inline: 18px; font-size: 12px; }
+  #fan-play .fp-top { top: 12px; }
+  #fan-play .fp-foot { min-height: 58px; }
+  #fan-play .fp-control { padding-inline: 11px; }
+  #fan-play .fp-foot a, #fan-play .fp-hint, #fp-prompt { font-size: 14px; }
+  #fan-play .fp-score { gap: 12px; font-size: 13px; margin-top: 0; }
+  #fan-play .fp-score b { font-size: 26px; }
+  #fan-play .fp-score div { flex-direction: column; gap: 2px; min-width: 94px; }
+  #fan-play .fp-score div + div { border-left: 1px solid #ffe9b441; padding-left: 12px; }
+  #fan-play .fp-score div + div::before { display: none; }
+  #fan-play .fp-deck { gap: 0; padding: 6px 0 28px; }
+  #fan-play .fp-deck button:nth-child(2) { z-index: 1; }
+  #fan-play .fp-deck button { width: min(30%, 153px); }
+  #fan-play .fp-deck button:first-child { --angle: -9deg; --drop: 17px; }
+  #fan-play .fp-deck button:last-child { --angle: 9deg; --drop: 17px; }
+  #fan-play #fp-result { width: min(81%, max(229px, calc((var(--fp-height) - 254px) * .685)), 320px); }
+  #fan-play::after { background-size: 100% 100%, 115% 49%; }
+}
+@media (max-height: 620px) {
+  #content-inner #page:has(#fan-play) { --fp-head: 74px; --fp-height: 548px; }
+  #fan-play .fp-hint { font-size: 13px; }
+  #fan-play .fp-score b { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #fan-play *, #content-inner #page:has(#fan-play) { animation: none !important; transition: none !important; }
+}

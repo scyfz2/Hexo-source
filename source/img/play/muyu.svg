@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  <defs>
+    <radialGradient id="mu-heartwood" cx="31%" cy="18%" r="82%" fx="29%" fy="16%">
+      <stop stop-color="#ffdb84"/><stop offset=".27" stop-color="#f9a447"/>
+      <stop offset=".54" stop-color="#d96a2c"/><stop offset=".78" stop-color="#9d341b"/>
+      <stop offset=".95" stop-color="#672019"/><stop offset="1" stop-color="#49161a"/>
+    </radialGradient>
+    <radialGradient id="mu-crown" gradientUnits="userSpaceOnUse" cx="161" cy="135" r="206" gradientTransform="translate(0 41) scale(1 .69)">
+      <stop stop-color="#ffe69f"/><stop offset=".31" stop-color="#ffbe5d"/>
+      <stop offset=".62" stop-color="#e87b32"/><stop offset=".84" stop-color="#bc4a22"/><stop offset="1" stop-color="#80301e"/>
+    </radialGradient>
+    <radialGradient id="mu-bell" gradientUnits="userSpaceOnUse" cx="121" cy="232" r="204" gradientTransform="translate(0 59) scale(1 .76)">
+      <stop stop-color="#ffb34e"/><stop offset=".41" stop-color="#e97832"/>
+      <stop offset=".78" stop-color="#992d19"/><stop offset="1" stop-color="#55141a"/>
+    </radialGradient>
+    <radialGradient id="mu-sheen" href="#mu-polish" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(145 139) rotate(-16) scale(104 33)"/>
+    <linearGradient id="mu-bevel" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffae2c" stop-opacity="0"/><stop offset=".45" stop-color="#932304" stop-opacity=".28"/>
+      <stop offset=".87" stop-color="#4f0d0b" stop-opacity=".64"/><stop offset="1" stop-color="#2b0b0e" stop-opacity=".85"/>
+    </linearGradient>
+    <radialGradient id="mu-polish" cx=".5" cy=".5" r=".5">
+      <stop stop-color="#fffbcf" stop-opacity=".75"/><stop offset=".52" stop-color="#ffe9a8" stop-opacity=".37"/>
+      <stop offset="1" stop-color="#ffd272" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mu-edge" x2=".2" y2="1">
+      <stop stop-color="#ffdc89"/><stop offset=".43" stop-color="#ffac4c"/>
+      <stop offset=".84" stop-color="#cc5926"/><stop offset="1" stop-color="#7b2923"/>
+    </linearGradient>
+    <linearGradient id="mu-mouth" x2="0" y2="1">
+      <stop stop-color="#5f1b12"/><stop offset=".27" stop-color="#290e15"/><stop offset=".76" stop-color="#170b14"/><stop offset="1" stop-color="#571d16"/>
+    </linearGradient>
+    <linearGradient id="mu-back" x1=".3" y1="0" x2=".82" y2=".92">
+      <stop stop-color="#ffbd59"/><stop offset=".2" stop-color="#da6527"/><stop offset=".68" stop-color="#88251a"/><stop offset="1" stop-color="#481222"/>
+    </linearGradient>
+    <linearGradient id="mu-rim" x1="0" y1=".05" x2=".84" y2=".55">
+      <stop stop-color="#fff2b1"/><stop offset=".53" stop-color="#ffb040"/><stop offset="1" stop-color="#c8571e"/>
+    </linearGradient>
+    <linearGradient id="mu-staff" x2="0" y2="1">
+      <stop stop-color="#ffbe60"/><stop offset=".2" stop-color="#ffcf73"/><stop offset=".42" stop-color="#e77927"/>
+      <stop offset=".72" stop-color="#ae3919"/><stop offset=".94" stop-color="#64181a"/><stop offset="1" stop-color="#b5471d"/>
+    </linearGradient>
+    <linearGradient id="mu-band" x2="0" y2="1">
+      <stop stop-color="#fb9727"/><stop offset=".18" stop-color="#fff5ae"/><stop offset=".33" stop-color="#ffc341"/>
+      <stop offset=".78" stop-color="#b24716"/><stop offset="1" stop-color="#ffaf31"/>
+    </linearGradient>
+    <radialGradient id="mu-knob" cx=".31" cy=".22" r=".81">
+      <stop stop-color="#ffe496"/><stop offset=".26" stop-color="#ffc262"/><stop offset=".57" stop-color="#e47b2b"/>
+      <stop offset=".84" stop-color="#a23218"/><stop offset=".95" stop-color="#72161a"/><stop offset="1" stop-color="#af4b23"/>
+    </radialGradient>
+    <path id="mu-body" d="M46 202C50 140 118 100 215 101C276 101 324 124 344 167C367 214 341 277 292 304C266 319 230 323 190 322C112 320 42 280 46 202Z"/>
+    <path id="mu-top" d="M46 204C49 143 115 101 214 101C269 101 320 120 334 167C341 191 333 222 311 242C295 258 271 267 257 262C282 245 276 210 252 199C234 190 213 199 203 211C148 215 91 212 46 204Z"/>
+    <path id="mu-soundhole" d="M45 202C90 210 149 216 203 210C214 196 233 191 248 198C266 206 269 227 258 241C245 257 217 254 204 234C143 237 80 227 45 216Z"/>
+    <path id="mu-cloud" d="M255 295C286 288 315 270 319 245C323 221 306 208 293 215C282 221 284 235 293 236C299 237 302 232 300 229M310 204C310 196 315 186 326 179C314 199 335 209 334 229M292 266C278 277 267 272 258 272C244 271 232 278 230 290C227 303 242 306 247 298C252 289 244 285 241 291M268 272C280 271 289 260 290 248"/>
+    <clipPath id="mu-profile"><use href="#mu-body"/></clipPath>
+    <clipPath id="mu-dome"><use href="#mu-top"/></clipPath>
+  </defs>
+
+  <g id="fish" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Openwork grip behind the sound chamber. -->
+    <path fill="url(#mu-back)" stroke="#49131a" stroke-width="3" fill-rule="evenodd" d="M263 109C299 113 316 128 350 132C386 136 406 159 403 195C401 227 369 262 321 277L300 242L322 166ZM327 214C346 215 367 198 367 181C367 167 352 159 333 162L322 188Z"/>
+    <path fill="#4b1314" fill-rule="evenodd" d="M306 164C347 135 388 158 378 194C373 214 350 233 320 234L306 205ZM324 214C346 215 367 198 367 181C367 167 352 159 331 162L322 188Z"/>
+    <path fill="none" stroke="#ffb54d" stroke-width="3" d="M320 126C350 139 382 126 398 167"/>
+    <path fill="none" stroke="#ed8330" stroke-width="2" d="M340 221C354 218 367 208 372 198M354 143C378 146 391 161 390 180"/>
+    <path fill="none" stroke="#6b1a16" stroke-width="3" d="M353 239C375 228 393 209 395 190M355 152C374 154 388 166 386 190"/>
+    <use href="#mu-body" fill="url(#mu-heartwood)" stroke="#501718" stroke-width="3"/>
+    <g clip-path="url(#mu-profile)">
+      <path fill="url(#mu-bell)" d="M43 211Q163 198 234 229C286 236 297 282 259 306C207 337 97 313 59 272Z"/>
+      <use href="#mu-top" fill="url(#mu-crown)"/>
+      <g fill="none" stroke="#81250e" opacity=".28" stroke-width=".9">
+        <path d="M58 233C88 261 158 271 205 282S262 312 282 292M78 250C147 286 209 272 226 314M86 266C136 297 178 286 202 304C208 309 208 316 221 320"/>
+        <path d="M63 245C95 282 160 289 175 298C203 312 170 319 165 307M99 295C127 309 160 302 165 323M114 301L140 307M50 224C102 247 143 243 182 251S216 272 243 266"/>
+        <path d="M129 245C149 248 189 242 211 258M65 235C104 257 174 254 203 268M98 278Q127 292 150 293"/>
+      </g>
+      <g fill="none" stroke="#ffcc69" opacity=".46" stroke-width="1.3">
+        <path d="M53 228C120 259 168 238 204 268M90 287C110 299 124 298 147 303M66 246C84 267 117 270 150 282M172 285C209 291 211 301 221 311"/>
+      </g>
+      <g clip-path="url(#mu-dome)" fill="none">
+        <g stroke="#983107" opacity=".25" stroke-width=".86">
+          <path d="M45 188C103 215 130 163 193 180S271 199 318 161M58 137C93 158 119 153 157 152S223 131 268 120"/>
+          <path d="M51 193C98 214 124 186 162 184C192 182 218 201 240 202M62 143C140 182 185 133 284 124M67 157C126 200 218 124 298 133"/>
+          <path d="M47 166C95 209 176 144 224 143S289 149 311 140M124 127C152 132 173 113 212 109S281 121 288 108"/>
+          <path d="M101 170C162 173 203 137 254 154S303 168 327 145M130 170C211 148 210 166 251 173S310 165 320 153M116 123C150 117 168 102 209 102"/>
+          <path d="M174 166C206 158 229 173 213 173S185 166 174 166ZM259 194C304 206 317 183 339 158M267 199C297 214 331 188 333 173"/>
+        </g>
+        <g stroke="#ffe38b" opacity=".38" stroke-width="1.25">
+          <path d="M62 181C121 199 179 141 231 147S287 170 324 143M59 196C109 214 139 175 177 182M128 134C162 130 168 119 221 111M219 174C270 191 309 168 320 159"/>
+        </g>
+      </g>
+      <path d="M45 101H250V182L45 197Z" fill="url(#mu-sheen)"/>
+      <path d="M48 190C57 140 126 99 225 104C172 109 136 116 100 138C74 154 62 167 48 190Z" fill="#fff1a7" opacity=".52"/>
+      <path d="M94 152C118 130 167 119 203 122C149 127 107 150 100 156Q94 158 94 152Z" fill="#fff5bb" opacity=".48"/>
+      <ellipse cx="128" cy="137" rx="14" ry="2.5" transform="rotate(-21 128 137)" fill="#fffee2" opacity=".62"/>
+      <path d="M73 169Q79 161 88 158" fill="none" stroke="#ffeca1" stroke-width="4"/>
+      <path d="M44 222C90 232 179 238 230 243C261 237 307 212 351 201L325 304L257 322L180 323L105 313L44 274Z" fill="url(#mu-bevel)"/>
+      <path d="M90 285C120 307 194 320 258 310" fill="none" stroke="#f67927" stroke-width="2" opacity=".45"/>
+      <path d="M66 263Q111 318 216 318C164 325 97 298 66 263Z" fill="#f7842c" opacity=".4"/>
+      <!-- Carved, double-beveled lip and dark resonator. -->
+      <use href="#mu-soundhole" fill="#761e0c" stroke="#932d13" stroke-width="8"/>
+      <use href="#mu-soundhole" fill="url(#mu-mouth)" stroke="#3d1113" stroke-width="3"/>
+      <path d="M47 197C102 208 155 208 200 205C212 190 236 184 255 196" fill="none" stroke="url(#mu-rim)" stroke-width="3.4"/>
+      <path d="M48 219C94 235 153 240 202 237C217 259 252 262 264 241" fill="none" stroke="#ffb54d" stroke-width="3.7"/>
+      <path d="M53 222C111 239 159 240 195 238" fill="none" stroke="#ffe48c" stroke-width="1.7"/>
+      <path d="M210 223C211 208 232 196 244 205C223 203 227 236 246 245C225 251 210 239 210 223Z" fill="#2d0c11"/>
+      <path d="M260 243C276 224 265 199 251 195" fill="none" stroke="#e56e22" stroke-width="2"/>
+      <!-- Relief scrolls on the far cheek. -->
+      <path d="M260 198C278 206 284 246 252 260C275 254 288 220 260 198Z" fill="#813013" opacity=".8"/>
+      <path d="M276 218Q285 244 252 260" fill="none" stroke="#ffb854" stroke-width="1.5"/>
+      <path d="M294 194C300 178 314 175 325 163C307 169 295 173 294 194Z" fill="#722016"/>
+      <path d="M294 194C301 180 309 178 318 171" stroke="#fa9636" stroke-width="1.6" fill="none"/>
+      <use href="#mu-cloud" fill="none" stroke="#5a1010" stroke-width="8"/>
+      <use href="#mu-cloud" fill="none" stroke="#c15c24" stroke-width="5" transform="translate(-1 -3)"/>
+      <use href="#mu-cloud" fill="none" stroke="#f5b44e" stroke-width="1.6" transform="translate(-2 -5)"/>
+      <path d="M282 197C279 177 299 175 313 163C291 169 273 175 282 197ZM298 266Q311 252 310 233Q315 254 298 266ZM197 254Q211 270 231 271Q221 273 216 280Q214 271 197 254Z" fill="#ffad41" opacity=".64"/>
+    </g>
+    <path fill="none" stroke="url(#mu-edge)" stroke-width="2.5" d="M46 205C50 139 120 101 215 101C265 101 301 116 323 138M47 218C49 253 81 293 137 311"/>
+  </g>
+
+  <g id="mallet" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(272 45) rotate(32)">
+      <path fill="url(#mu-staff)" stroke="#541416" stroke-width="2.8" d="M18 -10C58 -7 95 -7 148 -10Q184 -11 199 -14C225 -19 225 19 199 14C170 9 104 6 18 10Z"/>
+      <path fill="none" stroke="#ffdc7b" stroke-width="2" d="M47 -5Q97 -3 162 -7M175 -8L199 -10"/>
+      <path fill="none" stroke="#852010" stroke-width="1.5" d="M65 4C123 0 169 6 205 3M92 7Q144 5 199 10" opacity=".55"/>
+      <path fill="#772217" d="M166 -11Q170 0 166 11L194 14Q197 0 194 -14Z"/>
+      <path fill="url(#mu-band)" d="M165 -11Q169 0 165 11L171 12Q175 0 171 -12ZM188 -13Q192 0 188 13L193 14Q197 0 193 -14Z"/>
+      <path fill="url(#mu-band)" d="M26 -13Q31 0 26 13H40Q46 0 40 -13Z" stroke="#9f3510" stroke-width="1.4"/>
+      <path fill="url(#mu-band)" d="M45 -10Q50 0 45 10H49Q54 0 49 -10Z"/>
+      <circle r="32" fill="url(#mu-knob)" stroke="#652013" stroke-width="2"/>
+      <path d="M-31 -7C-28 -24 -10 -37 8 -31" fill="none" stroke="#ffe490" stroke-width="2"/>
+      <path d="M-23 -13C-21 -19 -13 -24 -5 -24" fill="none" stroke="#fff4be" stroke-width="3" opacity=".87"/>
+      <path d="M-13 -29Q-3 -15 20 -9M-25 11Q-3 23 12 10" fill="none" stroke="#ee7724" stroke-width="1" opacity=".34"/>
+      <path d="M-29 10C-20 19 -14 24 0 23C15 22 22 11 27 1M-29 14C-17 27 5 37 23 16M-2 -29Q14 -21 30 -11" fill="none" stroke="#913214" opacity=".38"/>
+      <ellipse cx="-11" cy="-16" rx="20" ry="12" fill="url(#mu-polish)" opacity=".62"/>
+      <path d="M-22 20C-3 35 16 26 25 13" fill="none" stroke="#ffad4b" opacity=".52"/>
+    </g>
+  </g>
+</svg>

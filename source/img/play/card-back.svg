@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360" viewBox="0 0 240 360">
+  <defs>
+    <radialGradient id="night" r="64%">
+      <stop stop-color="#4b327c"/>
+      <stop offset=".53" stop-color="#251d54"/>
+      <stop offset="1" stop-color="#100f2d"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ae7f4c"/>
+      <stop offset=".23" stop-color="#ffedb5"/>
+      <stop offset=".46" stop-color="#dca769"/>
+      <stop offset=".78" stop-color="#ffeba9"/>
+      <stop offset="1" stop-color="#bc8252"/>
+    </linearGradient>
+    <linearGradient id="moon" x2=".25" y2="1">
+      <stop stop-color="#ffe9ad"/>
+      <stop offset=".48" stop-color="#fff4ce"/>
+      <stop offset="1" stop-color="#efb46a"/>
+    </linearGradient>
+    <radialGradient id="dusk" cx=".65" cy=".42" r=".66">
+      <stop stop-color="#675094"/>
+      <stop offset=".51" stop-color="#342460"/>
+      <stop offset="1" stop-color="#19163f"/>
+    </radialGradient>
+    <path id="star" d="M0-8Q.9-1.3 5 0 .9 1.3 0 8-.9 1.3-5 0-.9-1.3 0-8"/>
+    <path id="cut" d="M0-6 3.5 0 0 6-3.5 0Z"/>
+    <g id="corner">
+      <path d="M13 54V28Q28 28 28 13H54M13 44C34 44 44 34 44 13M13 35Q35 35 35 13"
+        stroke="#e1bb7c" stroke-width=".85" fill="none"/>
+      <path d="M15 15Q26 16 23 23 16 26 15 15M28 28Q39 28 37 37 28 39 28 28" fill="url(#gold)"/>
+      <path d="M37 37 44 44M19 61V48H28M61 19H48V28" stroke="#e1bb7c" stroke-width="1" fill="none"/>
+      <use href="#star" transform="translate(44 44) scale(.85)" fill="#e7c48b"/>
+      <circle cx="19" cy="63" r="1.5" fill="#c3a9fe"/>
+      <circle cx="63" cy="19" r="1.5" fill="#c3a9fe"/>
+    </g>
+    <g id="stars">
+      <g fill="#dcc3fa">
+        <circle cx="34" cy="83" r="1"/><circle cx="58" cy="58" r="1.2"/>
+        <circle cx="88" cy="42" r="1.25"/><circle cx="76" cy="81" r=".9"/>
+        <circle cx="100" cy="70" r=".9"/><circle cx="23" cy="104" r="1.35"/>
+        <circle cx="37" cy="126" r=".9"/><circle cx="93" cy="101" r=".9"/>
+        <circle cx="22" cy="142" r=".9"/><circle cx="60" cy="112" r="1.2"/>
+      </g>
+      <use href="#star" transform="translate(67 67) scale(.96)" fill="#bfa7f6"/>
+      <use href="#star" transform="translate(44 97) scale(.6)" fill="#ffdfa0"/>
+      <use href="#star" transform="translate(76 33) scale(.55)" fill="#ffdfa0"/>
+      <path d="M54 13C85 13 90 32 120 32M86 13Q105 15 120 25" stroke="#deba7f" stroke-width=".8" fill="none"/>
+    </g>
+    <g id="pole">
+      <use href="#corner"/>
+      <use href="#corner" transform="translate(240) scale(-1 1)"/>
+      <use href="#stars"/>
+      <use href="#stars" transform="translate(240) scale(-1 1)"/>
+      <g fill="none" stroke="#ecc782">
+        <path d="M120 13V43M120 76V105M103 58H137" stroke-width="1.2"/>
+        <path d="M120 36 135 58 120 80 105 58Z" stroke-width=".9"/>
+        <circle cx="120" cy="58" r="10" stroke-width=".7"/>
+      </g>
+      <use href="#star" transform="translate(120 58) scale(2 2.35)" fill="#a5eadc"/>
+      <use href="#cut" transform="translate(120 21) scale(.8)" fill="#f6da94"/>
+      <use href="#cut" transform="translate(120 89) scale(1.2)" fill="#f6da94"/>
+      <circle cx="120" cy="58" r="2.4" fill="#fff6d9"/>
+    </g>
+    <g id="east">
+      <path d="M67 0H106M78 0 90-7 102 0 90 7Z" fill="#221c49" stroke="#f6cb87" stroke-width="1"/>
+      <use href="#cut" transform="translate(90) rotate(90)" fill="#afecdf"/>
+      <path d="M106-39 102-24 106-9M106 39 102 24 106 9" stroke="#dfbb7e" stroke-width=".9" fill="none"/>
+    </g>
+    <g id="rays" stroke="#ffe5a3" stroke-linecap="round">
+      <path d="M0-16V-29M0 16V29M16 0H29M-16 0H-29" stroke-width="2"/>
+      <path d="M0-16V-24M0 16V24M16 0H24M-16 0H-24" transform="rotate(15)" stroke-width="1.7"/>
+    </g>
+  </defs>
+
+  <rect width="240" height="360" rx="16" fill="url(#night)"/>
+  <g fill="none" stroke="url(#gold)">
+    <rect x="6" y="6" width="228" height="348" rx="11" stroke-width="1.9"/>
+    <rect x="12.5" y="12.5" width="215" height="335" rx="5" stroke-width=".85"/>
+  </g>
+  <use href="#pole"/>
+  <use href="#pole" transform="translate(240 360) rotate(180)"/>
+
+  <g transform="translate(120 180)">
+    <g fill="none">
+      <circle r="84" stroke="#d8b3ff" stroke-opacity=".54" stroke-width=".8"/>
+      <circle r="78" stroke="url(#gold)" stroke-width="1.6"/>
+      <circle r="73" stroke="#e9c18a" stroke-width="4" stroke-dasharray="1 4.096"/>
+      <g stroke="#d7bcff" stroke-width="1.1">
+        <ellipse rx="105" ry="35" transform="rotate(45)"/>
+        <ellipse rx="105" ry="35" transform="rotate(-45)"/>
+      </g>
+    </g>
+    <g stroke="#f6d697" stroke-width="1.2" fill="#352450">
+      <circle cx="-74.25" cy="-74.25" r="3.2"/><circle cx="74.25" cy="74.25" r="3.2"/>
+      <circle cx="-74.25" cy="74.25" r="3.2"/><circle cx="74.25" cy="-74.25" r="3.2"/>
+    </g>
+    <use href="#east"/>
+    <use href="#east" transform="rotate(180)"/>
+    <circle r="67" fill="url(#dusk)" stroke="url(#gold)" stroke-width="1.5"/>
+    <circle r="62" stroke="#e7c999" stroke-width=".75" stroke-dasharray="1 4.41" fill="none"/>
+    <g fill="#cdb7ff">
+      <use href="#star" transform="translate(-30 -42) scale(.75)"/>
+      <use href="#star" transform="translate(44 23) scale(.8)"/>
+      <circle cx="-51" cy="-12" r="1.3"/><circle cx="14" cy="-49" r="1.3"/>
+      <circle cx="54" cy="3" r="1.2"/><circle cx="21" cy="46" r="1.2"/>
+      <circle cx="-22" cy="47" r="1.3"/><circle cx="-43" cy="31" r="1"/>
+    </g>
+    <use href="#star" transform="translate(-4 52) scale(.72)" fill="#99e9d7"/>
+    <path d="M0-42A43 43 0 1 0 31 26 38 38 0 0 1 0-42Z" fill="url(#moon)"/>
+    <path d="M-11-32A37 37 0 0 0 19 31" fill="none" stroke="#ab784f" stroke-width="1" opacity=".8"/>
+    <g fill="#513467">
+      <use href="#star" transform="translate(-32 3) rotate(-18) scale(1.25)"/>
+      <use href="#star" transform="translate(-16 27) rotate(-36) scale(.66)"/>
+      <circle cx="-29" cy="-13" r="1.4"/><circle cx="-26" cy="18" r="1.5"/>
+      <circle cx="0" cy="33" r="1.3"/>
+    </g>
+    <g transform="translate(18 -9)">
+      <use href="#rays"/>
+      <use href="#rays" transform="rotate(30)"/>
+      <use href="#rays" transform="rotate(60)"/>
+      <circle r="12.5" fill="url(#moon)" stroke="#fff3bf" stroke-width="1.3"/>
+      <circle r="9.5" fill="none" stroke="#ce8d57" stroke-width="1"/>
+    </g>
+  </g>
+</svg>

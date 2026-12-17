@@ -33,7 +33,7 @@ hexo.extend.generator.register('site-search', locals => {
     title: page.title.trim(),
     path: new URL(absolute(route(page))).pathname,
     labels: [...new Set([page.categories, page.tags].flatMap(group => group?.map(item => item.name) || []))],
-    text: plainText(page.content || page.description || '')
+    text: plainText(page.type === 'play' ? page.description : page.content || page.description || '')
   }))
   return { path: 'search.json', data: JSON.stringify(data) }
 })
