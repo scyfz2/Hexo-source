@@ -260,7 +260,7 @@ reward:
 # Post edit
 # Easily browse and edit blog source code online.
 post_edit: # 目前仅可选择一个平台在线编辑
-  enable: true
+  enable: false
   # github: https://github.com/user-name/repo-name/edit/branch-name/subdirectory-name/
   # For example: https://github.com/jerryc127/butterfly.js.org/edit/main/source/
   github: https://github.com/scyfz2/
@@ -1268,9 +1268,6 @@ inject:
         #page-header.post-bg #post-info::after {
           background: linear-gradient(#0001, #0006 45%, #0005);
           box-shadow: none;
-        }
-        #post-info .post-title .post-edit-link {
-          color: #fffc;
         }
         #post-info #post-meta .post-meta-date .post-meta-separator {
           margin: 0 0.35rem;
