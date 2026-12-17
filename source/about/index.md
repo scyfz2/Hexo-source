@@ -22,5 +22,4 @@ type: profile
     <a href="/2025/02/06/海子的《面朝大海，春暖花开》/"><small>诗歌</small>海子《面朝大海，春暖花开》</a>
   </nav>
   <p>想聊聊某篇文章，直接在文末评论就好。也欢迎来<a href="/comments/">留言板</a>打个招呼，或者去 <a href="https://github.com/scyfz2" target="_blank" rel="noopener">GitHub</a> 找我。</p>
-  <div class="fan-feed"><strong>订阅新文章</strong><p>复制订阅地址，粘贴到你常用的 RSS 阅读器里。</p><button type="button" data-copy="/rss.xml">复制 RSS 地址</button><a href="/rss.xml" target="_blank" rel="noopener">RSS</a><a href="/atom.xml" target="_blank" rel="noopener">Atom</a></div>
 </div>

@@ -32,7 +32,7 @@ for (const [name, { html, ids }] of routes) {
   const base = new URL(name, home)
   assert(!/rm\.(copyPageUrl|rightMenuCommentText)|class="[^"]*reward|\/img\/(wechatpay|alipay)\.png/.test(html), name)
   assert(html.includes('src="/js/fan-search.js"') && ids.has('search-button'), name)
-  assert(html.includes('type="application/rss+xml"'), name)
+  assert(!/\/(?:rss|atom)\.xml|application\/(?:rss|atom)\+xml|class="fan-feed"/i.test(html), name)
   assert(html.includes(`<meta property="og:url" content="${base.href}">`), name)
   if (name !== '404.html' && !html.includes('name="robots" content="noindex"')) indexed.add(name)
   for (const [, value] of html.matchAll(/\s(?:href|src|data-lazy-src|data-qr|data-copy)=\s*"([^"]+)"/g)) {
@@ -66,8 +66,7 @@ for (const [name, { html, ids }] of routes) {
 assert(read('comments/index.html').includes("path: '/',"))
 assert(read('robots.txt').includes('Sitemap: ' + new URL('sitemap.xml', home).href))
 const entries = (file, pattern) => new Set(Array.from(read(file).matchAll(pattern), m => route(new URL(decode(m[1])))))
-assert.deepEqual(entries('rss.xml', /<guid isPermaLink="true">([^<]+)<\/guid>/g), articles)
-assert.deepEqual(entries('atom.xml', /<entry>\s*<title>[^<]*<\/title>\s*<id>([^<]+)<\/id>/g), articles)
+for (const file of ['rss.xml', 'atom.xml']) assert(!fs.existsSync(path.join(root, file)), file)
 assert.deepEqual(entries('sitemap.xml', /<loc>([^<]+)<\/loc>/g), indexed)
 const results = new Set(JSON.parse(read('search.json')).map(item => route(new URL(item.path, home))))
 for (const name of results) assert(indexed.has(name), name)

@@ -7,7 +7,7 @@
   width: 92px; height: 92px; border-radius: 50%; margin: 0; object-fit: contain; box-shadow: none;
 }
 .fan-intro strong { display: block; font-size: clamp(1.25rem, 4vw, 1.75rem); line-height: 1.5; }
-.fan-intro span, .fan-feed p { color: var(--anzhiyu-secondtext); font-size: .95rem; }
+.fan-intro span { color: var(--anzhiyu-secondtext); font-size: .95rem; }
 #article-container .fan-profile h2 { font-size: 1.22rem; margin: 1.8rem 0 1rem; padding: 0; }
 #article-container .fan-profile h2::before { display: none; }
 .fan-picks { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; margin-bottom: 1.4rem; }
@@ -18,10 +18,7 @@
 }
 #article-container .fan-picks a:hover { border-color: var(--anzhiyu-main) !important; color: var(--anzhiyu-main); }
 .fan-picks small { color: var(--anzhiyu-lighttext); white-space: nowrap; }
-.fan-feed { border-top: var(--style-border); margin-top: 1.6rem; padding-top: 1.3rem; }
-#article-container .fan-feed p { margin: .25rem 0 .8rem; }
-.fan-feed a { margin-left: 1rem; }
-.fan-feed button, #local-search-results button {
+#local-search-results button {
   background: var(--anzhiyu-theme); color: white; border-radius: 10px; padding: .6rem 1rem; font-size: .95rem;
 }
 button[data-copy], .fan-share button, #local-search button { cursor: pointer; }

@@ -7,7 +7,6 @@ menu:
     关于我: /about/ || anzhiyu-icon-paper-plane
     相册集: /album/ || anzhiyu-icon-images
     留言板: /comments/ || anzhiyu-icon-comments
-    RSS 订阅: /rss.xml || anzhiyu-icon-rss
 
 # nav相关配置
 nav:
@@ -450,9 +449,6 @@ footer:
       # - title: facebook
       #   link: https://www.facebook.com/profile.php?id=100092208016287&sk=about
       #   icon: anzhiyu-icon-facebook1
-      # - title: RSS
-      #   link: atom.xml
-      #   icon: anzhiyu-icon-rss
     right:
       # - title: Github
       #   link: https://github.com/anzhiyu-c
@@ -511,8 +507,6 @@ footer:
     linkList:
       - link: /comments/
         text: 留言板
-      - link: /rss.xml
-        text: RSS 订阅
       - link: /sitemap.xml
         text: 网站地图
       - link: /privacy/
@@ -972,8 +966,6 @@ icons:
 pjax:
   enable: true
   exclude:
-    - /rss.xml
-    - /atom.xml
     - /sitemap.xml
 
 # Inject the css and script (aplayer/meting)
