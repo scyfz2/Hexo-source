@@ -197,7 +197,7 @@ post_meta:
 # 主色调相关配置
 mainTone:
   enable: true # true or false 文章是否启用获取图片主色调
-  mode: both # cdn/api/both cdn模式为图片url+imageAve参数获取主色调，api模式为请求API获取主色调，both模式会先请求cdn参数，无法获取的情况下将请求API获取，可以在文章内配置main_color: '#3e5658'，使用十六进制颜色，则不会请求both/cdn/api获取主色调，而是直接使用配置的颜色
+  mode: api # 优先用文章 main_color 或封面色表。新图只请求颜色接口，避免 ?imageAve 再下载一次原图。
   # 项目地址：https://github.com/anzhiyu-c/img2color-go
   api: https://img2color-go.vercel.app/api?img= # mode为api时可填写
   cover_change: true # 整篇文章跟随cover修改主色调
@@ -1243,8 +1243,52 @@ dynamicEffect:
 # 插入代码到头部 </head> 之前 和 底部 </body> 之前
 inject:
   head:
-    # 自定义css
-    # - <link rel="stylesheet" href="/css/custom.css" media="defer" onload="this.media='all'">
+    # PJAX 切换文章时保留头图样式，长标题可自动撑高。
+    - |
+      <style media="(max-width: 768px)">
+        #page-header.post-bg {
+          height: auto;
+          min-height: 0;
+        }
+        #page-header.post-bg #post-info {
+          position: relative;
+          height: auto;
+          min-height: 21rem;
+          min-height: clamp(20rem, 40svh, 22.5rem);
+          padding: 5rem 5% 1.75rem;
+        }
+        #page-header.post-bg #post-top-cover {
+          position: absolute;
+          inset: 0;
+          height: 100%;
+        }
+        #page-header.post-bg #post-top-cover #post-top-bg {
+          height: 100% !important;
+        }
+        #page-header.post-bg #post-info::after {
+          background: linear-gradient(#0001, #0006 45%, #0005);
+          box-shadow: none;
+        }
+        #post-info .post-title .post-edit-link {
+          color: #fffc;
+        }
+        #post-info #post-meta .post-meta-date .post-meta-separator {
+          margin: 0 0.35rem;
+        }
+        #post-info #post-meta .meta-secondline .post-meta-separator {
+          display: none;
+        }
+        #post-info #post-meta .meta-secondline {
+          column-gap: 0.875rem;
+        }
+        #post-info .post-meta-wordcount {
+          flex-basis: 100%;
+          text-align: center;
+        }
+        #post-info .post-meta-wordcount .word-count {
+          margin-right: 0.875rem;
+        }
+      </style>
 
   bottom:
     # 自定义js
