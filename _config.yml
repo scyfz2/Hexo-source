@@ -6,7 +6,7 @@
 title: 帆的博客
 subtitle: 春天来啦！嘎嘎嘎！
 description: '春天来啦！'
-keywords: keywords
+keywords: 帆的博客, Fan, 杭州, 产品, 数据分析, 诗歌
 author: Fan
 language: zh-CN
 timezone: 'Asia/Shanghai'
@@ -17,7 +17,7 @@ url: https://www.fan99.online/
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
-  trailing_index: true # Set to false to remove trailing 'index.html' from permalinks
+  trailing_index: false # Set to false to remove trailing 'index.html' from permalinks
   trailing_html: true # Set to false to remove trailing '.html' from permalinks
 
 # Directory

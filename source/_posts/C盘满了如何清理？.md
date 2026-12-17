@@ -1,7 +1,8 @@
 ---
 title: C盘满了如何清理？
 date: 2025-12-23 17:50:26
-comments: ture
+updated: 2026-08-16 16:40:15.189
+comments: true
 tags: [日常, 科技]
 categories: 闲聊杂谈
 keywords: [C盘, 清理]

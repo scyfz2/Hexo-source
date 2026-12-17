@@ -1,11 +1,12 @@
 ---
 title: Hexo：基础用法
 date: 2025-02-07 10:00:38
+updated: 2026-08-16 16:40:15.189
 tags:
   - Hexo
 categories: 博客开发
 keywords: [基础用法, Hexo]
-cover: https://p.fiveth.cc/img/m/hexo.jpg
+cover: /img/default_cover.jpg
 ---
 
 

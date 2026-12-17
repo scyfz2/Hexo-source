@@ -1,6 +1,7 @@
 ---
 title: 21 分钟 MySQL 基础入门
 date: 2025-03-06 14:41:59
+updated: 2026-08-16 16:40:15.189
 tags: [SQL, 数分]
 categories: 数据分析
 keywords: [SQL, 数分, 数据分析, MySQL]
@@ -18,41 +19,41 @@ cover: https://images.unsplash.com/photo-1633412802994-5c058f151b66?q=80&w=2680&
 
 <!-- TOC -->
 
-- [21 分钟 MySQL 基础入门](#21-分钟-mysql-基础入门)
+- [21 分钟 MySQL 基础入门](#21-分钟-MySQL-基础入门)
   - [目录](#目录)
   - [开始使用](#开始使用)
-    - [登录MySQL](#登录mysql)
+    - [登录MySQL](#登录MySQL)
     - [创建数据库](#创建数据库)
     - [创建数据库表](#创建数据库表)
     - [删除数据库表](#删除数据库表)
   - [增删改查](#增删改查)
-    - [SELECT](#select)
-    - [UPDATE](#update)
-    - [INSERT](#insert)
-    - [DELETE](#delete)
-  - [WHERE](#where)
-  - [AND, OR 和 NOT](#and-or-和-not)
-    - [AND](#and)
-    - [OR](#or)
-    - [NOT](#not)
-    - [AND \& OR \& NOT](#and--or--not)
-  - [ORDER BY](#order-by)
-  - [GROUP BY](#group-by)
-  - [IN](#in)
-  - [UNION](#union)
-  - [BETWEEN](#between)
-  - [AS](#as)
-  - [JOIN](#join)
-    - [INNER JOIN](#inner-join)
-    - [LEFT JOIN](#left-join)
-    - [RIGHT JOIN](#right-join)
-    - [FULL OUTER JOIN](#full-outer-join)
-  - [SQL 函数](#sql-函数)
-    - [COUNT](#count)
-    - [AVG](#avg)
-    - [SUM](#sum)
-    - [MAX](#max)
-    - [MIN](#min)
+    - [SELECT](#SELECT)
+    - [UPDATE](#UPDATE)
+    - [INSERT](#INSERT)
+    - [DELETE](#DELETE)
+  - [WHERE](#WHERE)
+  - [AND, OR 和 NOT](#AND-OR-和-NOT)
+    - [AND](#AND)
+    - [OR](#OR)
+    - [NOT](#NOT)
+    - [AND \& OR \& NOT](#AND-OR-NOT)
+  - [ORDER BY](#ORDER-BY)
+  - [GROUP BY](#GROUP-BY)
+  - [IN](#IN)
+  - [UNION](#UNION)
+  - [BETWEEN](#BETWEEN)
+  - [AS](#AS)
+  - [JOIN](#JOIN)
+    - [INNER JOIN](#INNER-JOIN)
+    - [LEFT JOIN](#LEFT-JOIN)
+    - [RIGHT JOIN](#RIGHT-JOIN)
+    - [FULL OUTER JOIN](#FULL-OUTER-JOIN)
+  - [SQL 函数](#SQL-函数)
+    - [COUNT](#COUNT)
+    - [AVG](#AVG)
+    - [SUM](#SUM)
+    - [MAX](#MAX)
+    - [MIN](#MIN)
   - [创建后表的修改](#创建后表的修改)
     - [添加列](#添加列)
     - [修改列](#修改列)
@@ -771,6 +772,7 @@ drop database samp_db;
 
 ## 参考手册 
 
-- http://www.w3school.com.cn/sql/index.asp
-- http://www.1keydata.com/cn/sql/sql-count.php
-- https://blog.csdn.net/Innocence_0/article/details/132438303?ops_request_misc=%257B%2522request%255Fid%2522%253A%252269534d33c612e7e892fa3179c8286eea%2522%252C%2522scm%2522%253A%252220140713.130102334..%2522%257D&request_id=69534d33c612e7e892fa3179c8286eea&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~all~top_positive~default-2-132438303-null-null.142^v101^pc_search_result_base3&utm_term=sql&spm=1018.2226.3001.4187
+- https://www.w3school.com.cn/sql/index.asp
+- https://www.1keydata.com/cn/sql/sql-count.php
+- 原参考资料来自 CSDN 的 Innocence_0（文章编号 132438303，链接已失效）。
+- 补充阅读：[jaywcjlove 的《21 分钟 MySQL 基础入门》](https://github.com/jaywcjlove/mysql-tutorial/blob/master/docs/21-minutes-MySQL-basic-entry.md)
