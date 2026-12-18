@@ -510,8 +510,6 @@ footer:
     linkList:
       - link: /comments/
         text: 留言板
-      - link: /sitemap.xml
-        text: 网站地图
       - link: /privacy/
         text: 隐私政策
       # - link: https://github.com/anzhiyu-c/hexo-theme-anzhiyu

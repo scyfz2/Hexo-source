@@ -30,6 +30,8 @@ const indexed = new Set()
 let anchors = 0
 for (const [name, { html, ids }] of routes) {
   const base = new URL(name, home)
+  const footer = html.match(/<footer\b[^>]*id="footer"[^>]*>[\s\S]*?<\/footer>/)?.[0] || ''
+  assert.doesNotMatch(footer, /<a\b[^>]*href="[^"]*\/sitemap\.xml"/i, name)
   assert(!/rm\.(copyPageUrl|rightMenuCommentText)|class="[^"]*reward|\/img\/(wechatpay|alipay)\.png/.test(html), name)
   assert(html.includes('src="/js/fan-search.js"') && ids.has('search-button'), name)
   assert(!/\/(?:rss|atom)\.xml|application\/(?:rss|atom)\+xml|class="fan-feed"/i.test(html), name)
