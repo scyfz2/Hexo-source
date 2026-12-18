@@ -165,6 +165,66 @@ export async function mount(panel, signal, deckURL) {
   refresh()
 }
 
+function artViewer(panel) {
+  const view = panel.querySelector('#fp-view')
+  const dialog = panel.querySelector('#fp-art')
+  // A cached page can still have the previous fortune markup.
+  if (!view || !dialog) return null
+  const frame = dialog.querySelector('.fp-art-frame')
+  const zoom = dialog.querySelector('#fp-zoom')
+  const title = dialog.querySelector('#fp-art-title')
+
+  function toggleZoom(event) {
+    const art = frame.firstElementChild
+    const point = event.target === art
+    const x = point ? event.offsetX / art.clientWidth : .5
+    const y = point ? event.offsetY / art.clientHeight : .5
+    const full = frame.classList.toggle('is-full')
+    zoom.textContent = full ? '还原' : '放大'
+    if (full) {
+      frame.scrollLeft = x * art.clientWidth - frame.clientWidth / 2
+      frame.scrollTop = y * art.clientHeight - frame.clientHeight / 2
+    }
+  }
+
+  zoom.onclick = toggleZoom
+  dialog.querySelector('#fp-close').onclick = () => dialog.close()
+  dialog.onclick = event => {
+    if (event.target === dialog) dialog.close()
+  }
+  view.onclick = () => {
+    if (!dialog.showModal) return window.open(frame.firstElementChild.src, '_blank', 'noopener')
+    frame.classList.remove('is-full')
+    zoom.textContent = '放大'
+    dialog.showModal()
+  }
+
+  return {
+    bind(name, art, image) {
+      title.textContent = name + ' · 原画'
+      art.alt = '《' + name + '》完整原画'
+      art.className = 'nolazyload no-lightbox'
+      art.onclick = toggleZoom
+      frame.replaceChildren(art)
+      view.hidden = false
+      const card = document.createElement('button')
+      card.type = 'button'
+      card.className = 'fp-print'
+      card.setAttribute('aria-haspopup', 'dialog')
+      card.setAttribute('aria-controls', dialog.id)
+      card.setAttribute('aria-label', image.alt + ' 查看原画')
+      card.onclick = view.onclick
+      card.append(image)
+      return card
+    },
+    clear() {
+      if (dialog.open) dialog.close()
+      frame.replaceChildren()
+      view.hidden = true
+    }
+  }
+}
+
 function fortune(panel, store, signal, { signs, loadArt, signImage }) {
   const deck = panel.querySelector('.fp-deck')
   const options = Array.from(deck.querySelectorAll('button'))
@@ -172,6 +232,7 @@ function fortune(panel, store, signal, { signs, loadArt, signImage }) {
   const save = panel.querySelector('#fp-save')
   const prompt = panel.querySelector('#fp-prompt')
   const hint = panel.querySelector('#fp-card-hint')
+  const viewer = artViewer(panel)
   let drawing = false
   let displayed = ''
   let choices = []
@@ -179,6 +240,7 @@ function fortune(panel, store, signal, { signs, loadArt, signImage }) {
   let printURL
 
   function clearPrint() {
+    viewer?.clear()
     if (printURL) URL.revokeObjectURL(printURL)
     printURL = null
     save.hidden = true
@@ -218,7 +280,7 @@ function fortune(panel, store, signal, { signs, loadArt, signImage }) {
     showPrint(id, day, selected === id ? art : undefined)
   }
 
-  async function showPrint(id, day, art) {
+  async function showPrint(id, day, art = loadArt(id)) {
     const [name, action, first, second] = signs[id]
     const text = name + '签，宜' + action + '。' + first + second
     const current = () => !signal.aborted && displayed === day + id
@@ -228,10 +290,10 @@ function fortune(panel, store, signal, { signs, loadArt, signImage }) {
       if (!current()) return
       const image = new Image()
       image.alt = text
-      image.className = 'nolazyload'
+      image.className = 'nolazyload no-lightbox'
       printURL = URL.createObjectURL(print)
       image.src = printURL
-      result.replaceChildren(image)
+      result.replaceChildren(viewer?.bind(name, art, image) ?? image)
       save.hidden = false
       save.onclick = () => {
         const download = document.createElement('a')
