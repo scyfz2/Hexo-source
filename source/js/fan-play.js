@@ -165,7 +165,7 @@ export async function mount(panel, signal, deckURL) {
   refresh()
 }
 
-function fortune(panel, store, signal, { signs, signImage }) {
+function fortune(panel, store, signal, { signs, loadArt, signImage }) {
   const deck = panel.querySelector('.fp-deck')
   const options = Array.from(deck.querySelectorAll('button'))
   const result = panel.querySelector('#fp-result')
@@ -176,21 +176,31 @@ function fortune(panel, store, signal, { signs, signImage }) {
   let displayed = ''
   let choices = []
   let dealtOn
+  let printURL
+
+  function clearPrint() {
+    if (printURL) URL.revokeObjectURL(printURL)
+    printURL = null
+    save.hidden = true
+    save.onclick = null
+    result.replaceChildren()
+  }
+  signal.addEventListener('abort', clearPrint)
 
   function deal(day, previous) {
     const pool = signs.map((_, id) => id).filter(id => id !== previous)
     choices = options.map(() => pool.splice(Math.floor(Math.random() * pool.length), 1)[0])
     dealtOn = day
     displayed = ''
-    result.hidden = save.hidden = true
-    result.replaceChildren()
+    result.hidden = true
+    clearPrint()
     deck.hidden = false
     options.forEach(button => { button.disabled = false })
     prompt.textContent = '凭直觉，选一张今天的签。'
     hint.textContent = '每天一张，点击翻开。'
   }
 
-  function refresh() {
+  function refresh(selected, art) {
     if (drawing) return
     const day = today()
     const { day: savedDay, id } = store.read()
@@ -200,34 +210,43 @@ function fortune(panel, store, signal, { signs, signImage }) {
     }
     if (displayed === day + id) return
     displayed = day + id
-    const image = new Image()
-    const [name, action, first, second] = signs[id]
-    image.alt = name + '签，宜' + action + '。' + first + second
-    image.className = 'nolazyload'
-    image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(signImage(id, day))
-    result.replaceChildren(image)
+    clearPrint()
     deck.hidden = true
-    result.hidden = save.hidden = false
+    result.hidden = false
     prompt.textContent = '你的今日签'
     hint.textContent = '今天的签收好啦，明天再来。'
-    save.disabled = !image.complete
-    image.onload = () => { save.disabled = false }
-    save.onclick = () => {
-      const canvas = document.createElement('canvas')
-      canvas.width = 1200
-      canvas.height = 1750
-      const download = document.createElement('a')
-      const name = '今日签-' + day + '-' + signs[id][0]
-      try {
-        if (!image.naturalWidth) return
-        canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height)
-        download.href = canvas.toDataURL('image/png')
-        download.download = name + '.png'
-      } catch {
-        download.href = image.src
-        download.download = name + '.svg'
+    showPrint(id, day, selected === id ? art : undefined)
+  }
+
+  async function showPrint(id, day, art) {
+    const [name, action, first, second] = signs[id]
+    const text = name + '签，宜' + action + '。' + first + second
+    const current = () => !signal.aborted && displayed === day + id
+    result.textContent = '正在加载签图…'
+    try {
+      const print = await signImage(id, day, art)
+      if (!current()) return
+      const image = new Image()
+      image.alt = text
+      image.className = 'nolazyload'
+      printURL = URL.createObjectURL(print)
+      image.src = printURL
+      result.replaceChildren(image)
+      save.hidden = false
+      save.onclick = () => {
+        const download = document.createElement('a')
+        download.href = printURL
+        download.download = '今日签-' + day + '-' + name + '.png'
+        download.click()
       }
-      download.click()
+    } catch {
+      if (!current()) return
+      const retry = document.createElement('button')
+      retry.type = 'button'
+      retry.className = 'fp-control'
+      retry.textContent = '重新加载签图'
+      retry.onclick = () => showPrint(id, day)
+      result.replaceChildren(text, retry)
     }
   }
 
@@ -239,14 +258,17 @@ function fortune(panel, store, signal, { signs, signImage }) {
       if (last.day === day && signs[last.id]) return refresh()
       if (dealtOn !== day) deal(day, last.id)
       drawing = true
-      store.write({ day, id: choices[index] })
+      const id = choices[index]
+      store.write({ day, id })
+      // Fetch only this card while its back flips over.
+      const art = loadArt(id)
       for (const other of options) {
         other.disabled = true
         if (other !== button) animate(other, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' })
       }
       const bounds = deck.getBoundingClientRect()
-    const card = button.getBoundingClientRect()
-    const shift = bounds.left + bounds.width / 2 - card.left - card.width / 2
+      const card = button.getBoundingClientRect()
+      const shift = bounds.left + bounds.width / 2 - card.left - card.width / 2
       const flip = animate(button, [
         { transform: getComputedStyle(button).transform },
         { transform: 'translateX(' + shift + 'px) scale(1.1)', offset: .57 },
@@ -256,13 +278,9 @@ function fortune(panel, store, signal, { signs, signImage }) {
       if (signal.aborted) return
       drawing = false
       options.forEach(option => option.getAnimations().forEach(animation => animation.cancel()))
-      refresh()
+      refresh(id, art)
       if (result.hidden) return
       result.focus({ preventScroll: true })
-      animate(result, [
-        { transform: 'perspective(900px) rotateY(-90deg) scale(.86)' },
-        { transform: 'perspective(900px) rotateY(0) scale(1)' }
-      ], { duration: 410, easing: 'cubic-bezier(.21,.81,.32,1)' })
     }
   })
   return refresh

@@ -1,7 +1,7 @@
 ---
 title: 赛博抽签
 date: 2026-12-17 17:24:00
-description: 每天选一张星空签牌，收下一句关于写代码、上班和生活的小玩笑。可以把今日签文保存成图片。
+description: 每天选一张赛博朋克签牌，收下一句关于写代码、上班和生活的小玩笑。可以把今日签文保存成图片。
 type: play
 aside: false
 top_img: false

@@ -28,10 +28,6 @@ body:has(#fan-play) canvas.fireworks { display: none; }
   background: radial-gradient(ellipse at 50% 58%, #9d697e52, transparent 55%),
     linear-gradient(#10162e 0%, #262550 37%, #534475 55%, #ca8795 72%, #e7ae9d 78%, #14182f 80%);
 }
-#fan-play[data-game="fortune"] {
-  background: radial-gradient(ellipse at 50% 58%, #996ece59, transparent 53%),
-    linear-gradient(#11132d 0%, #282455 38%, #58447f 57%, #b582a7 73%, #e7ae9d 78%, #14182f 80%);
-}
 #fan-play::before, #fan-play::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
 }
@@ -108,33 +104,72 @@ body:has(#fan-play) canvas.fireworks { display: none; }
   position: absolute; top: 31%; left: 50%; padding: 3px 6px; color: #fff2c5; white-space: nowrap;
   text-shadow: 0 1px 4px #4d280a, 0 0 10px #42204e; font-size: clamp(16px, 2.4vw, 24px); font-weight: 650;
 }
-#fp-prompt { font-size: 16px; letter-spacing: .12em; color: #ded6f1; }
+/* Daily print */
+#content-inner #page:has(#fan-play[data-game="fortune"]) {
+  --fp-title: #eaff35;
+  --fp-gold: #4cf6f0;
+}
+@media (min-width: 769px) {
+  #content-inner #page:has(#fan-play[data-game="fortune"]) {
+    --fp-head: 36px; --fp-height: clamp(662px, 100svh - 122px, 808px);
+  }
+}
+#page:has(#fan-play[data-game="fortune"]) h1.page-title {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 900;
+  letter-spacing: .09em; text-shadow: 2px 2px 0 #ff3565, -2px -1px 0 #0dcfc6;
+  transform: skewX(-7deg);
+}
+#page:has(#fan-play[data-game="fortune"]) h1.page-title::before,
+#page:has(#fan-play[data-game="fortune"]) h1.page-title::after {
+  content: ""; width: 1.35em; height: 1em; transform: skewX(-22deg); vertical-align: .02em;
+  background: repeating-linear-gradient(90deg, currentColor 0 21%, transparent 21% 39%);
+}
+#page:has(#fan-play[data-game="fortune"]) h1.page-title::after { color: #ff3565; }
+#fan-play[data-game="fortune"] {
+  background: radial-gradient(ellipse at 88% 57%, #dc135338, transparent 55%),
+    radial-gradient(ellipse at 12% 57%, #00e2ef36, transparent 54%), #080e1e;
+}
+#fan-play[data-game="fortune"]::before {
+  background: linear-gradient(#8cdfff12 1px, transparent 1px), linear-gradient(90deg, #8cdfff12 1px, transparent 1px);
+  background-size: 46px 46px; mask-image: linear-gradient(transparent, #000 40%, #000 66%, transparent);
+}
+#fan-play[data-game="fortune"]::after {
+  background: url("/img/play/neon-city.svg") center bottom / max(100%, 720px) 64% no-repeat;
+}
+#fan-play[data-game="fortune"] .fp-control {
+  border-radius: 5px; color: #65fff4; border-color: #4cf6f080; background: #0f364980;
+}
+#fan-play[data-game="fortune"] .fp-control:hover { border-color: #4cf6f0; background: #11677d80; }
+#fan-play[data-game="fortune"] :is(.fp-hint,.fp-top,.fp-foot) { color: #cad8e6; }
+#fp-prompt { font-size: 16px; letter-spacing: .12em; color: #e6faff; }
 #fan-play .fp-deck {
   display: flex; align-items: center; justify-content: center;
   gap: min(3.8vw, 43px); width: 100%; padding: 18px 0 48px; perspective: 1300px;
 }
 #fan-play .fp-deck button {
   width: min(25%, calc((var(--fp-height) - 354px) * .6667), 201px);
-  aspect-ratio: 2/3; border-radius: 7%; transform: rotate(var(--angle, 0deg)) translateY(var(--drop, 0px));
+  aspect-ratio: 2/3; border-radius: 2%; transform: rotate(var(--angle, 0deg)) translateY(var(--drop, 0px));
 }
 #fan-play .fp-deck button:first-child { --angle: -11deg; --drop: 28px; }
 #fan-play .fp-deck button:last-child { --angle: 11deg; --drop: 28px; }
 #fan-play .fp-deck button span {
   display: block; position: absolute; inset: 0;
-  background: url("/img/play/card-back.svg") center / 100% 100% no-repeat;
+  background: url("/img/play/cyber-back.svg") center / 100% 100% no-repeat;
   filter: drop-shadow(0 14px 13px #0b092e73); transition: transform .28s, filter .28s;
 }
 @media (hover:hover) {
   #fan-play .fp-deck button:is(:hover, :focus-visible) span {
     transform: translateY(-14px) scale(1.04);
-    filter: drop-shadow(0 0 13px #ffcd7677) drop-shadow(0 15px 12px #10082f88);
+    filter: drop-shadow(0 0 14px #4cf6f066) drop-shadow(0 15px 12px #10082f88);
   }
 }
 #fan-play #fp-result {
-  width: min(88%, calc((var(--fp-height) - 253px) * .685), 312px); margin: 12px auto; outline: none;
+  width: min(88%, calc((var(--fp-height) - 270px) * .685), 365px); margin: 14px auto; outline: none;
 }
+#fan-play #fp-result button { display: flex; margin: 20px auto; }
 #fan-play #fp-result img {
-  width: 100%; height: auto; border-radius: 5%; margin: 0; box-shadow: 0 10px 30px #0d0d3480;
+  display: block; width: 100%; height: auto; border-radius: 3px; margin: 0;
+  box-shadow: 0 10px 30px #020713b0, -8px 2px 38px #00f3ff1a, 9px 0 38px #fa0f651a;
   user-select: none; -webkit-touch-callout: default; cursor: auto;
 }
 @media (max-width: 768px) {
@@ -161,13 +196,19 @@ body:has(#fan-play) canvas.fireworks { display: none; }
   #fan-play .fp-deck button { width: min(30%, 153px); }
   #fan-play .fp-deck button:first-child { --angle: -9deg; --drop: 17px; }
   #fan-play .fp-deck button:last-child { --angle: 9deg; --drop: 17px; }
-  #fan-play #fp-result { width: min(81%, max(229px, calc((var(--fp-height) - 254px) * .685)), 320px); }
+  #fan-play #fp-result { width: min(88%, max(245px, calc((var(--fp-height) - 270px) * .685)), 324px); }
   #fan-play::after { background-size: 100% 100%, 115% 49%; }
 }
 @media (max-height: 620px) {
   #content-inner #page:has(#fan-play) { --fp-head: 74px; --fp-height: 548px; }
   #fan-play .fp-hint { font-size: 13px; }
   #fan-play .fp-score b { font-size: 22px; }
+}
+@media (max-width: 768px) and (max-height: 620px) {
+  #content-inner #page:has(#fan-play[data-game="fortune"]) { --fp-head: 56px; }
+  #fan-play[data-game="fortune"] { padding-top: 97px; }
+  #fan-play[data-game="fortune"] .fp-top { top: 6px; }
+  #fan-play #fp-result { margin-block: 8px; width: min(84%, 240px); }
 }
 @media (prefers-reduced-motion: reduce) {
   #fan-play *, #content-inner #page:has(#fan-play) { animation: none !important; transition: none !important; }

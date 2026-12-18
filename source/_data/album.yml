@@ -19,33 +19,33 @@
   description: 《赛博朋克2077》是一款由CD Projekt RED制作的角色扮演游戏。
   top_link: /album/
   top_btn_text: 返回
-  top_background: https://pic1.imgdb.cn/item/67af1f3ed0e0a243d4ff39ac.png
-  cover: https://pic1.imgdb.cn/item/67af1f3ed0e0a243d4ff39ac.png
+  top_background: /img/play/arcana/67af1f3ed0e0a243d4ff39ac.webp
+  cover: /img/play/arcana/67af1f3ed0e0a243d4ff39ac.webp
   album_list:
     - date: 2025-2-14
       content: 大阿卡纳塔罗牌
       image:
-        - https://pic1.imgdb.cn/item/67af1f3ed0e0a243d4ff39ac.png
-        - https://pic1.imgdb.cn/item/67af1f3fd0e0a243d4ff39ad.png
-        - https://pic1.imgdb.cn/item/67af1f3fd0e0a243d4ff39ae.png
-        - https://pic1.imgdb.cn/item/67af1f40d0e0a243d4ff39af.png
-        - https://pic1.imgdb.cn/item/67af1f40d0e0a243d4ff39b0.png
-        - https://pic1.imgdb.cn/item/67af214dd0e0a243d4ff3a7b.png
-        - https://pic1.imgdb.cn/item/67af214dd0e0a243d4ff3a7c.png
-        - https://pic1.imgdb.cn/item/67af214ed0e0a243d4ff3a7e.png
-        - https://pic1.imgdb.cn/item/67af214ed0e0a243d4ff3a7f.png
-        - https://pic1.imgdb.cn/item/67af214fd0e0a243d4ff3a80.png
-        - https://pic1.imgdb.cn/item/67af21bdd0e0a243d4ff3ae5.png
-        - https://pic1.imgdb.cn/item/67af21bed0e0a243d4ff3ae6.png
-        - https://pic1.imgdb.cn/item/67af21bed0e0a243d4ff3ae7.png
-        - https://pic1.imgdb.cn/item/67af21bfd0e0a243d4ff3ae8.png
-        - https://pic1.imgdb.cn/item/67af21bfd0e0a243d4ff3ae9.png
-        - https://pic1.imgdb.cn/item/67af221dd0e0a243d4ff3afc.png
-        - https://pic1.imgdb.cn/item/67af221dd0e0a243d4ff3afd.png
-        - https://pic1.imgdb.cn/item/67af221ed0e0a243d4ff3afe.png
-        - https://pic1.imgdb.cn/item/67af221ed0e0a243d4ff3aff.png
-        - https://pic1.imgdb.cn/item/67af221fd0e0a243d4ff3b00.png
-        - https://pic1.imgdb.cn/item/67af2254d0e0a243d4ff3b0b.png
-        - https://pic1.imgdb.cn/item/67af2255d0e0a243d4ff3b0c.png
-        - https://pic1.imgdb.cn/item/67af2255d0e0a243d4ff3b0d.png
-        - https://pic1.imgdb.cn/item/67af2256d0e0a243d4ff3b0e.png
+        - /img/play/arcana/67af1f3ed0e0a243d4ff39ac.webp
+        - /img/play/arcana/67af1f3fd0e0a243d4ff39ad.webp
+        - /img/play/arcana/67af1f3fd0e0a243d4ff39ae.webp
+        - /img/play/arcana/67af1f40d0e0a243d4ff39af.webp
+        - /img/play/arcana/67af1f40d0e0a243d4ff39b0.webp
+        - /img/play/arcana/67af214dd0e0a243d4ff3a7b.webp
+        - /img/play/arcana/67af214dd0e0a243d4ff3a7c.webp
+        - /img/play/arcana/67af214ed0e0a243d4ff3a7e.webp
+        - /img/play/arcana/67af214ed0e0a243d4ff3a7f.webp
+        - /img/play/arcana/67af214fd0e0a243d4ff3a80.webp
+        - /img/play/arcana/67af21bdd0e0a243d4ff3ae5.webp
+        - /img/play/arcana/67af21bed0e0a243d4ff3ae6.webp
+        - /img/play/arcana/67af21bed0e0a243d4ff3ae7.webp
+        - /img/play/arcana/67af21bfd0e0a243d4ff3ae8.webp
+        - /img/play/arcana/67af21bfd0e0a243d4ff3ae9.webp
+        - /img/play/arcana/67af221dd0e0a243d4ff3afc.webp
+        - /img/play/arcana/67af221dd0e0a243d4ff3afd.webp
+        - /img/play/arcana/67af221ed0e0a243d4ff3afe.webp
+        - /img/play/arcana/67af221ed0e0a243d4ff3aff.webp
+        - /img/play/arcana/67af221fd0e0a243d4ff3b00.webp
+        - /img/play/arcana/67af2254d0e0a243d4ff3b0b.webp
+        - /img/play/arcana/67af2255d0e0a243d4ff3b0c.webp
+        - /img/play/arcana/67af2255d0e0a243d4ff3b0d.webp
+        - /img/play/arcana/67af2256d0e0a243d4ff3b0e.webp
