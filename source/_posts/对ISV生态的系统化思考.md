@@ -4,7 +4,7 @@ date: 2025-09-18 21:07:29
 tags: [产品, 运营]
 categories: 行业思考
 keywords: [ISV, 生态, 产品, 运营]
-cover: https://ts4.tc.mm.bing.net/th/id/OIP-C.9Hl6bVrRhO2OoAUU7K3y_AHaEH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3
+cover: /img/covers/isv-ecosystem.webp
 ---
 # 对 ISV 生态的系统化思考：构建全球数字商业网络
 

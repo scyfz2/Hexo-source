@@ -6,7 +6,7 @@ comments: true
 tags: [日常, 科技]
 categories: 闲聊杂谈
 keywords: [C盘, 清理]
-cover: https://www.abackup.com/0/666/3/790.png
+cover: /img/covers/windows-cleanup.png
 ---
 
 # Windows C盘清理终极指南

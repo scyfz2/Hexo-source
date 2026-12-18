@@ -1,5 +1,17 @@
 'use strict'
 
+// Filter before the theme sorts and limits its recent posts. The default
+// partial cache is shared across pages, so bypass it only for this widget.
+const partial = hexo.extend.helper.get('partial')
+hexo.extend.helper.register('partial', function (name, locals, options) {
+  if (name === 'includes/widget/card_recent_post' && this.page?.__post) {
+    const posts = this.site.posts.filter(post => post._id !== this.page._id)
+    locals = { ...locals, site: { ...this.site, posts } }
+    options = { ...options, cache: false }
+  }
+  return partial.call(this, name, locals, options)
+})
+
 // Let the browser discover the first card before AnZhiYu replaces src (priority 10).
 hexo.extend.filter.register('after_render:html', html => {
   html = html.replace('width=device-width, initial-scale=1.0, user-scalable=no',

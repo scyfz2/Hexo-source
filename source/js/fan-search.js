@@ -17,7 +17,7 @@
   input.setAttribute('aria-label', input.placeholder)
   input.maxLength = 100
 
-  let index, pending, trigger, previousOverflow
+  let index, pending, trigger, previousOverflow, submitWhenReady
   const normalize = text => text.toLowerCase().normalize('NFKC')
   const element = (tag, text) => {
     const node = document.createElement(tag)
@@ -93,9 +93,12 @@
       pending = false
     }
     render()
+    if (submitWhenReady && index) results.querySelector('a')?.click()
+    submitWhenReady = false
   }
 
   function close() {
+    submitWhenReady = false
     if (!root.classList.contains('is-open')) return
     root.classList.remove('is-open')
     document.body.style.overflow = previousOverflow
@@ -118,12 +121,16 @@
     }
   })
   document.addEventListener('pjax:send', close)
-  input.addEventListener('input', render)
+  input.addEventListener('input', () => {
+    submitWhenReady = false
+    render()
+  })
   document.addEventListener('keydown', event => {
     if (!root.classList.contains('is-open')) return
     if (event.key === 'Escape') close()
     if (event.key === 'Enter' && event.target === input && !event.isComposing) {
-      results.querySelector('a')?.click()
+      if (pending) submitWhenReady = true
+      else results.querySelector('a')?.click()
     }
     if (event.key !== 'Tab') return
     const last = Array.from(dialog.querySelectorAll('a, button, input')).pop()

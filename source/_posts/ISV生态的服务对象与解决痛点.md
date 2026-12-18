@@ -4,7 +4,7 @@ date: 2025-09-19 16:03:36
 tags: [产品, 运营]
 categories: 行业思考
 keywords: [面试, 生态, 产品, 运营]
-cover: https://image.woshipm.com/wp-files/2019/08/UR2z07FNZQuWKgmUFyEM.jpg
+cover: /img/covers/isv-services.webp
 ---
 
 # 🛒 TikTok Shop ISV 生态的服务对象与解决痛点

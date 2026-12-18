@@ -1,6 +1,14 @@
 (() => {
   'use strict'
 
+  // Bind after the theme's default lightbox. Delegation also covers PJAX visits.
+  document.addEventListener('DOMContentLoaded', () => {
+    window.Fancybox?.bind('.fan-arcana a', {
+      Hash: false,
+      Carousel: { Lazyload: { preload: 0 }, Thumbs: { showOnStart: false } }
+    })
+  })
+
   async function copy(address) {
     const url = new URL(address, location.origin).href
     try {

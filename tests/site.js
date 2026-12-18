@@ -33,7 +33,8 @@ for (const [name, { html, ids }] of routes) {
   const footer = html.match(/<footer\b[^>]*id="footer"[^>]*>[\s\S]*?<\/footer>/)?.[0] || ''
   assert.doesNotMatch(footer, /<a\b[^>]*href="[^"]*\/sitemap\.xml"/i, name)
   assert(!/rm\.(copyPageUrl|rightMenuCommentText)|class="[^"]*reward|\/img\/(wechatpay|alipay)\.png/.test(html), name)
-  assert(html.includes('src="/js/fan-search.js"') && ids.has('search-button'), name)
+  assert(html.includes('src="/js/fan-search.js?v=') && ids.has('search-button'), name)
+  assert(html.includes('href="/css/fan.css?v='), name)
   assert(!/\/(?:rss|atom)\.xml|application\/(?:rss|atom)\+xml|class="fan-feed"/i.test(html), name)
   assert(html.includes(`<meta property="og:url" content="${base.href}">`), name)
   if (name !== '404.html' && !html.includes('name="robots" content="noindex"')) indexed.add(name)
@@ -51,6 +52,8 @@ for (const [name, { html, ids }] of routes) {
   }
   if (!ids.has('post-meta')) continue
   articles.add(name)
+  const cover = html.match(/id="post-top-bg" src="([^"]+)"/)
+  assert(cover && cover[1].startsWith('/img/'), name + ' needs a local cover')
   assert(ids.has('post-share-url') && ids.has('fan-qr'), name)
   assert(html.includes(`data-copy="${base.href}"`), name)
   const buttons = html.match(/<div class="fan-share"[^>]*>([\s\S]*?)<\/div>/)[1]
@@ -58,8 +61,7 @@ for (const [name, { html, ids }] of routes) {
   assert.equal(providers.length, 4, name)
   for (const { searchParams } of providers) {
     assert.equal(searchParams.get('url') || searchParams.get('u'), base.href, name)
-    const cover = html.match(/id="post-top-bg" src="([^"]+)"/)
-    if (cover && searchParams.has('pic')) {
+    if (searchParams.has('pic')) {
       assert.equal(searchParams.get('pic'), new URL(decode(cover[1]), home).href, name)
     }
   }
@@ -90,9 +92,15 @@ const album = read('cyberpunk2077/index.html')
 const artKeys = new Set(Array.from(album.matchAll(/\/img\/play\/arcana\/([a-f0-9]{24})\.webp/g), m => m[1]))
 assert.equal(artKeys.size, 24)
 assert(!album.includes('imgdb.cn'))
+assert(!/(?:src=[" ]*|url\()\/img\/play\/arcana\/[a-f0-9]{24}\.webp/.test(album))
+assert.equal((album.match(/data-fancybox="arcana"/g) || []).length, artKeys.size)
 for (const key of artKeys) {
   const data = fs.readFileSync(path.join(root, 'img/play/arcana', key + '.webp'))
   assert.equal(data.toString('ascii', 8, 12), 'WEBP', key)
+  const thumb = '/img/play/arcana/thumb/' + key + '.webp'
+  assert(album.includes('href="/img/play/arcana/' + key + '.webp"'), key)
+  assert(album.includes('data-lazy-src="' + thumb + '"'), key)
+  assert(fs.statSync(path.join(root, thumb)).size < data.length, key)
 }
 const signKeys = Array.from(read('js/fan-signs.js').matchAll(/'([a-f0-9]{24})'/g), m => m[1])
 assert.equal(signKeys.length, 22)
@@ -103,7 +111,20 @@ assert(read('robots.txt').includes('Sitemap: ' + new URL('sitemap.xml', home).hr
 const entries = (file, pattern) => new Set(Array.from(read(file).matchAll(pattern), m => route(new URL(decode(m[1])))))
 for (const file of ['rss.xml', 'atom.xml']) assert(!fs.existsSync(path.join(root, file)), file)
 assert.deepEqual(entries('sitemap.xml', /<loc>([^<]+)<\/loc>/g), indexed)
-const results = new Set(JSON.parse(read('search.json')).map(item => route(new URL(item.path, home))))
+const index = JSON.parse(read('search.json'))
+const results = new Set(index.map(item => route(new URL(item.path, home))))
 for (const name of results) assert(indexed.has(name), name)
 for (const name of [...articles, 'comments/', 'about/', 'merit/', 'fortune/']) assert(results.has(name), name)
+for (const [slug, terms] of [['merit', ['木鱼', '敲木鱼']], ['fortune', ['每日一签', '塔罗抽签']], ['album', ['图库']]]) {
+  const page = index.find(item => item.path === '/' + slug + '/')
+  for (const term of terms) assert(page.labels.some(label => label.includes(term)), term)
+}
+// The search generator already sorts posts by publication date, newest first.
+const newest = [...results].filter(name => articles.has(name))
+for (const name of articles) {
+  const html = routes.get(name).html.split('class="card-widget card-recent-post">')[1]
+  assert(html, name)
+  const recent = Array.from(html.matchAll(/<a class="thumbnail" href="([^"]+)"/g), m => route(new URL(m[1], home)))
+  assert.deepEqual(recent, newest.filter(post => post !== name).slice(0, 5), name)
+}
 console.log(`Checked ${routes.size} pages, ${anchors} anchors, ${articles.size} articles and ${results.size} search results.`)

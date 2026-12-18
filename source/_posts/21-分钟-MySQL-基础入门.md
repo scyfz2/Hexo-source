@@ -5,7 +5,7 @@ updated: 2026-08-16 16:40:15.189
 tags: [SQL, 数分]
 categories: 数据分析
 keywords: [SQL, 数分, 数据分析, MySQL]
-cover: https://images.unsplash.com/photo-1633412802994-5c058f151b66?q=80&w=2680&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
+cover: /img/covers/mysql-intro.jpg
 ---
 21 分钟 MySQL 基础入门
 ===

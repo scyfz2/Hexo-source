@@ -80,6 +80,45 @@ button[data-copy], .fan-share button, #local-search button { cursor: pointer; }
 
 #album .card-album .card { border-radius: var(--album-spacing-l); }
 #album .card_cover { background-color: #354457; }
+#album_detail .fan-arcana {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px;
+}
+#album_detail .fan-arcana a { display: block; cursor: zoom-in; border-radius: 6px; }
+#album_detail .fan-arcana a:focus-visible { outline: 3px solid var(--anzhiyu-theme); outline-offset: -3px; }
+#album_detail .fan-arcana img {
+  display: block; width: 100%; height: auto; aspect-ratio: 1 / 2; margin: 0; object-fit: contain;
+}
+@media (max-width: 1100px) { #album_detail .fan-arcana { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 760px) { #album_detail .fan-arcana { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { #album_detail .fan-arcana { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* The portrait's face occupies the upper half. Fill the sides of wide cards
+   with the same photo only after its lazy-loaded source has arrived. */
+#recent-posts .post_cover a:has(> img[src="/img/covers/zhu-rongji.jpg"]) {
+  position: relative; justify-content: center; background: #433636;
+}
+#recent-posts .post_cover a:has(> img[src="/img/covers/zhu-rongji.jpg"])::before {
+  content: ""; position: absolute; inset: -24px;
+  background: url("/img/covers/zhu-rongji.jpg") center 24% / cover; filter: blur(18px) brightness(.8);
+}
+#recent-posts > .recent-post-item .post_cover img.post_bg[src="/img/covers/zhu-rongji.jpg"] {
+  position: relative; width: auto; max-width: none; height: 164%; flex: none;
+  mask-image: linear-gradient(90deg, transparent, black 15%, black 85%, transparent);
+}
+#post-top-bg[src="/img/covers/zhu-rongji.jpg"], .thumbnail img[src="/img/covers/zhu-rongji.jpg"] {
+  object-position: 50% 10%;
+}
+
+/* Let the title set the card height, including when it wraps to a second line. */
+@media (max-width: 768px) {
+  #recent-posts > .recent-post-item > .recent-post-info { height: auto; min-height: 0; }
+  #recent-posts > .recent-post-item .recent-post-info-top-tips { margin-top: 12px; }
+  #recent-posts > .recent-post-item .recent-post-info .recent-post-info-top { padding-inline: 20px; }
+  #recent-posts > .recent-post-item > .recent-post-info > .article-meta-wrap {
+    position: static; padding: 10px 20px 13px;
+  }
+  #content-inner #recent-posts > .recent-post-item > .recent-post-info > .content { display: none; }
+}
 
 /* Waline and photo replies */
 [data-random-nick] { font: inherit; color: var(--anzhiyu-theme); margin-right: 6px; min-height: 32px; }

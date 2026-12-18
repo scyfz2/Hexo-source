@@ -1,6 +1,8 @@
 'use strict'
 
 const qrcode = require('qrcode-generator')
+const asset = require('../lib/asset')
+const searchScript = asset('js/fan-search.js')
 const strip = hexo.extend.helper.get('strip_html')
 const escape = text => String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const absolute = path => new URL(path, hexo.config.url).href
@@ -23,6 +25,13 @@ function plainText(html) {
     .replace(/\s+/g, ' ').trim()
 }
 
+function searchLabels(page) {
+  const labels = [page.categories, page.tags].flatMap(group => group?.map(item => item.name) || [])
+  if (page.type === 'album') labels.push('图库')
+  if (page.type === 'play' && Array.isArray(page.keywords)) labels.push(...page.keywords)
+  return [...new Set(labels)]
+}
+
 hexo.extend.generator.register('site-search', locals => {
   const articles = locals.posts.sort('-date').toArray()
   const pages = locals.pages.toArray().filter(page => page.description || page.content)
@@ -32,7 +41,7 @@ hexo.extend.generator.register('site-search', locals => {
   ).map(page => ({
     title: page.title.trim(),
     path: new URL(absolute(route(page))).pathname,
-    labels: [...new Set([page.categories, page.tags].flatMap(group => group?.map(item => item.name) || []))],
+    labels: searchLabels(page),
     text: plainText(page.type === 'play' ? page.description : page.content || page.description || '')
   }))
   return { path: 'search.json', data: JSON.stringify(data) }
@@ -70,6 +79,7 @@ const selectors = ['link[rel="canonical"]', 'meta[name="description"]',
 
 hexo.extend.filter.register('after_render:html', (html, { page }) => {
   html = html
+    .replace('src="/js/fan-search.js"', 'src="' + searchScript + '"')
     .replace(/<div class="console-card-group-reward"><ul class="reward-all console-card"><\/ul><\/div>/, '')
     .replace('<script src="https://cdn.cbd.int/qrcodejs@1.0.0/qrcode.min.js"></script>', '')
     .replace('class="site-page social-icon search"', 'class="site-page social-icon search" aria-label="站内搜索" aria-haspopup="dialog"')
@@ -87,5 +97,5 @@ hexo.extend.filter.register('after_render:html', (html, { page }) => {
     .replace('<div class="post-copyright__notice">', () => shareTools(page) + '<div class="post-copyright__notice">')
 }, 30)
 
-hexo.extend.injector.register('head_end', '<link rel="stylesheet" href="/css/fan.css">')
-hexo.extend.injector.register('body_end', '<script defer src="/js/fan-site.js"></script>')
+hexo.extend.injector.register('head_end', '<link rel="stylesheet" href="' + asset('css/fan.css') + '">')
+hexo.extend.injector.register('body_end', '<script defer src="' + asset('js/fan-site.js') + '"></script>')

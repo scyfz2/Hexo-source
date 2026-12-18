@@ -19,8 +19,8 @@
   description: 《赛博朋克2077》是一款由CD Projekt RED制作的角色扮演游戏。
   top_link: /album/
   top_btn_text: 返回
-  top_background: /img/play/arcana/67af1f3ed0e0a243d4ff39ac.webp
-  cover: /img/play/arcana/67af1f3ed0e0a243d4ff39ac.webp
+  top_background: /img/play/arcana/thumb/67af1f3ed0e0a243d4ff39ac.webp
+  cover: /img/play/arcana/thumb/67af1f3ed0e0a243d4ff39ac.webp
   album_list:
     - date: 2025-2-14
       content: 大阿卡纳塔罗牌

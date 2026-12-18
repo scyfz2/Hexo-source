@@ -2,12 +2,7 @@
 
 const fs = require('node:fs')
 const path = require('node:path')
-const { createHash } = require('node:crypto')
-
-function asset(name) {
-  const data = fs.readFileSync(path.join(hexo.source_dir, name))
-  return '/' + name + '?v=' + createHash('sha256').update(data).digest('hex').slice(0, 12)
-}
+const asset = require('../lib/asset')
 
 // This runs immediately after the game markup, before third-party scripts.
 // PJAX may also execute the same script again when it swaps in the page.
