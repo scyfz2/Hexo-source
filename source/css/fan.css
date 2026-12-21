@@ -150,11 +150,45 @@ button[data-copy], .fan-share button, #local-search button { cursor: pointer; }
 #post-comment :is(button, a, input, textarea):focus-visible {
   outline: 2px solid var(--anzhiyu-theme); outline-offset: 2px;
 }
-[data-random-nick] {
+:is([data-random-nick], [data-change-avatar]) {
   font: inherit; color: var(--anzhiyu-theme); background: var(--anzhiyu-secondbg);
   border-radius: 8px; padding-inline: .7rem; margin-right: 6px; min-height: 34px;
 }
-[data-random-nick]:hover { background: var(--anzhiyu-card-btn-bg); }
+:is([data-random-nick], [data-change-avatar]):hover { background: var(--anzhiyu-card-btn-bg); }
+#post-comment:has(.wl-login-info) [data-random-nick] { display: none; }
+.fan-avatar-dialog {
+  position: fixed; inset: 0; margin: auto; padding: 24px;
+  width: min(360px, calc(100vw - 32px)); box-sizing: border-box;
+  max-height: calc(100% - 32px); overflow-y: auto; text-align: center;
+  color: var(--anzhiyu-fontcolor); background: var(--anzhiyu-card-bg);
+  border: var(--style-border); border-radius: 20px; box-shadow: 0 14px 50px #10234433;
+}
+.fan-avatar-dialog::backdrop { background: #14234075; backdrop-filter: blur(4px); }
+.fan-avatar-dialog h2 { margin: 0; font-size: 1.25rem; color: inherit; }
+.fan-avatar-dialog img {
+  display: block; margin: 20px auto 16px; object-fit: cover; border-radius: 50%;
+  background: var(--anzhiyu-secondbg); box-shadow: 0 0 0 4px var(--anzhiyu-secondbg);
+}
+.fan-avatar-dialog :is(p, small, [role="status"]) {
+  font-size: 14px; color: var(--anzhiyu-secondtext); line-height: 1.7; margin: 12px 0;
+}
+.fan-avatar-dialog small { display: block; text-wrap: balance; }
+.fan-avatar-dialog [role="status"] { color: var(--anzhiyu-theme); }
+.fan-avatar-dialog [role="status"]:empty, .fan-avatar-dialog [hidden] { display: none; }
+.fan-avatar-dialog button {
+  padding-inline: 14px; min-height: 42px; border-radius: 10px; font: inherit;
+  font-size: 15px; cursor: pointer; color: inherit; background: var(--anzhiyu-secondbg);
+}
+.fan-avatar-dialog button:focus-visible { outline: 2px solid var(--anzhiyu-theme); outline-offset: 2px; }
+.fan-avatar-dialog button:disabled { opacity: .55; cursor: default; }
+.fan-avatar-dialog button:enabled:hover { filter: brightness(.94); }
+.fan-avatar-dialog [data-reset] { background: transparent; color: var(--anzhiyu-secondtext); }
+.fan-avatar-dialog [data-pick] { color: var(--anzhiyu-theme); }
+.fan-avatar-dialog footer { display: flex; gap: 10px; margin-top: 20px; }
+.fan-avatar-dialog [data-close] { flex: 1; }
+.fan-avatar-dialog [data-save] { flex: 2; color: #fff; background: #3959d9; }
+#console #card-newest-comments .thumbnail img { width: 32px; height: 32px; object-fit: cover; }
+#waline-wrap :is(.wl-user-avatar, .wl-login-nick img) { object-fit: cover; }
 #waline-wrap .wl-panel { min-width: 0; margin: .35rem 0 .5rem; border-radius: 12px; }
 #waline-wrap .wl-panel:focus-within { border-color: var(--anzhiyu-theme); }
 #waline-wrap .wl-close { top: -.625rem; inset-inline-end: .25rem; width: 2rem; height: 2rem; }

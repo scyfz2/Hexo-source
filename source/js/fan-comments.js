@@ -1,7 +1,8 @@
 (() => {
   'use strict'
 
-  const { server: serverURL, limit, minutes } = document.currentScript.dataset
+  const { server: serverURL, limit, minutes, avatars, version } = document.currentScript.dataset
+  const recentKey = 'fan-waline-recent-v2'
   // The guestbook and this renamed article predate their current permalinks.
   // Read and write the original threads, and invert the mapping for links.
   const threads = new Map([
@@ -42,8 +43,9 @@
     root.setAttribute('aria-busy', 'true')
     root.textContent = '正在加载评论…'
     try {
-      const [{ init }] = await Promise.all([import(client + 'waline.js'), loadStyle()])
+      const [{ init, openAvatar }] = await Promise.all([import(client + 'waline.js?v=' + version), loadStyle()])
       if (view !== current || !root.isConnected) return
+      view.openAvatar = openAvatar
       view.instance = init({
         el: root, serverURL, path: view.path, dark: 'html[data-theme="dark"]',
         emoji: ['/vendor/waline/emojis@1.1.0/weibo'],
@@ -73,7 +75,7 @@
     return data
   }
 
-  function recentItem(item) {
+  function recentItem(item, portraits) {
     const path = decode(item.url)
     if (!path.startsWith('/') || !item.objectId) return null
     const href = new URL(location.origin)
@@ -85,8 +87,8 @@
       '<div class="content"><a class="comment"></a><div class="name"><span></span><time></time></div></div>'
     row.querySelectorAll('a').forEach(a => { a.href = href.href })
     const avatar = row.querySelector('img')
-    if (/^https:\/\//i.test(item.avatar)) avatar.src = item.avatar
-    else avatar.remove()
+    avatar.onerror = () => portraits.fallback(avatar, item)
+    avatar.src = portraits.avatarFor(item)
     const link = row.querySelector('.comment')
     const text = document.createElement('textarea')
     text.innerHTML = item.comment.replace(/<pre\b[^>]*>[\s\S]*?<\/pre>/gi, '[代码]')
@@ -100,20 +102,21 @@
   }
 
   async function showRecent(list) {
-    const key = 'fan-waline-recent'
+    const key = recentKey
     try {
       let rows
       try { rows = saveToLocal.get(key) } catch { /* Private browsing */ }
       if (!rows) {
         recentRequest ??= query({ type: 'recent', count: limit })
-          .then(items => items.map(({ url, objectId, nick, avatar, comment, time, insertedAt }) =>
-            ({ url, objectId, nick, avatar, comment, time, insertedAt })))
+          .then(items => items.map(({ url, objectId, nick, avatar, type, comment, time, insertedAt }) =>
+            ({ url, objectId, nick, avatar, type, comment, time, insertedAt })))
           .finally(() => { recentRequest = null })
         rows = await recentRequest
         try { saveToLocal.set(key, rows, Number(minutes) / 1440) } catch { /* Cache optional */ }
       }
+      const portraits = await import(avatars)
       if (!list.isConnected) return
-      const items = rows.map(recentItem).filter(Boolean)
+      const items = rows.map(item => recentItem(item, portraits)).filter(Boolean)
       list.replaceChildren(...(items.length ? items : ['暂无评论']))
       window.pjax?.refresh(list)
     } catch {
@@ -238,6 +241,11 @@
 
   document.addEventListener('click', event => {
     if (event.target.closest('a[href$="#post-comment"]')) mount()
+    if (event.target.closest('[data-change-avatar]')) {
+      waitForWaline('textarea.wl-editor', () => {
+        current.openAvatar(current.root).catch(() => anzhiyu.snackbarShow('暂时无法打开头像设置，请重试'))
+      })
+    }
     const button = event.target.closest('[data-random-nick], button.album-reply')
     if (button) waitForWaline('textarea.wl-editor', editor => editComment(button, editor))
 
@@ -252,6 +260,9 @@
     }
   }, true)
 
+  document.addEventListener('fan:avatar-updated', () => {
+    try { localStorage.removeItem(recentKey) } catch { /* Private browsing */ }
+  })
   document.addEventListener('pjax:send', stop)
   document.addEventListener('pjax:complete', start)
   window.addEventListener('hashchange', locateComment)

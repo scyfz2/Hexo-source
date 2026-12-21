@@ -37,6 +37,8 @@ for (const [name, { html, ids }] of routes) {
   assert(html.includes('href="/css/fan.css?v='), name)
   const commentLoader = html.match(/<script defer src="\/js\/fan-comments\.js\?v=[^"]+" data-server="https:\/\/comment\.fan99\.online"/g)
   assert.equal(commentLoader?.length, 1, name)
+  assert.equal((html.match(/data-change-avatar/g) || []).length, ids.has('waline-wrap') ? 1 : 0, name)
+  assert(/data-avatars="\/js\/fan-avatars\.js\?v=[a-f0-9]{12}" data-version="[a-f0-9]{12}"/.test(html), name)
   assert.doesNotMatch(html, /waline-blog-fan99\.vercel\.app|window\.walineFn|newestCommentInit|@waline\/client@/, name)
   // Check the real lazy-loaded source as well as the placeholder.
   for (const [img] of html.matchAll(/<img\b[^>]*>/gi)) {
@@ -127,6 +129,12 @@ const comments = read('js/fan-comments.js')
 assert(comments.includes("['/comments/', '/']"))
 const client = comments.match(/const client = '\/(vendor\/waline\/[^']+\/)'/)[1]
 for (const file of ['waline.css', 'waline.js', 'LICENSE.txt']) assert(read(client + file).length > 0, file)
+const waline = read(client + 'waline.js')
+assert(waline.includes('fanPortraits.avatarFor(e.comment,wh.value)'))
+assert(waline.includes('fanPortraits.avatarFor(K(l))'))
+assert(waline.includes('export async function openAvatar('))
+assert(waline.includes('import("/js/fan-avatar-editor.js?v='))
+for (const file of ['fan-avatars', 'fan-animals', 'fan-avatar-editor']) assert(read('js/' + file + '.js').length > 0)
 const emoji = comments.match(/emoji: \['\/(vendor\/waline\/[^']+)'\]/)[1]
 const preset = JSON.parse(read(emoji + '/info.json'))
 for (const key of preset.items) assert(fs.existsSync(path.join(root, emoji, preset.prefix + key + '.' + preset.type)), key)
