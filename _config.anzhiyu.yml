@@ -332,7 +332,7 @@ valine:
 # waline - A simple comment system with backend support fork from Valine
 # https://waline.js.org/
 waline:
-  serverURL: https://waline-blog-fan99.vercel.app/ # Waline server address url
+  serverURL: https://comment.fan99.online/ # Waline server address url
   bg: # Waline background
   pageview: false
   meta_css: false # 是否引入 waline-meta.css ,以便显示 meta图标

@@ -35,6 +35,9 @@ for (const [name, { html, ids }] of routes) {
   assert(!/rm\.(copyPageUrl|rightMenuCommentText)|class="[^"]*reward|\/img\/(wechatpay|alipay)\.png/.test(html), name)
   assert(html.includes('src="/js/fan-search.js?v=') && ids.has('search-button'), name)
   assert(html.includes('href="/css/fan.css?v='), name)
+  const commentLoader = html.match(/<script defer src="\/js\/fan-comments\.js\?v=[^"]+" data-server="https:\/\/comment\.fan99\.online"/g)
+  assert.equal(commentLoader?.length, 1, name)
+  assert.doesNotMatch(html, /waline-blog-fan99\.vercel\.app|window\.walineFn|newestCommentInit|@waline\/client@/, name)
   // Check the real lazy-loaded source as well as the placeholder.
   for (const [img] of html.matchAll(/<img\b[^>]*>/gi)) {
     for (const [, src] of img.matchAll(/\s(?:src|data-lazy-src)=\s*["']([^"']+)["']/gi)) {
@@ -58,6 +61,7 @@ for (const [name, { html, ids }] of routes) {
   }
   if (!ids.has('post-meta')) continue
   articles.add(name)
+  assert(ids.has('waline-wrap') && html.includes('class="waline-comment-count"'), name)
   const cover = html.match(/id="post-top-bg" src="([^"]+)"/)
   assert(cover && cover[1].startsWith('/img/'), name + ' needs a local cover')
   assert(ids.has('post-share-url') && ids.has('fan-qr'), name)
@@ -116,7 +120,16 @@ const signKeys = Array.from(read('js/fan-signs.js').matchAll(/'([a-f0-9]{24})'/g
 assert.equal(signKeys.length, 22)
 assert.equal(new Set(signKeys).size, signKeys.length)
 for (const key of signKeys) assert(artKeys.has(key), key)
-assert(read('comments/index.html').includes("path: '/',"))
+for (const name of ['comments/', 'album/', 'dailyPhoto/', 'cyberpunk2077/']) {
+  assert(routes.get(name).ids.has('waline-wrap'), name)
+}
+const comments = read('js/fan-comments.js')
+assert(comments.includes("['/comments/', '/']"))
+const client = comments.match(/const client = '\/(vendor\/waline\/[^']+\/)'/)[1]
+for (const file of ['waline.css', 'waline.js', 'LICENSE.txt']) assert(read(client + file).length > 0, file)
+const emoji = comments.match(/emoji: \['\/(vendor\/waline\/[^']+)'\]/)[1]
+const preset = JSON.parse(read(emoji + '/info.json'))
+for (const key of preset.items) assert(fs.existsSync(path.join(root, emoji, preset.prefix + key + '.' + preset.type)), key)
 assert(read('robots.txt').includes('Sitemap: ' + new URL('sitemap.xml', home).href))
 const entries = (file, pattern) => new Set(Array.from(read(file).matchAll(pattern), m => route(new URL(decode(m[1])))))
 for (const file of ['rss.xml', 'atom.xml']) assert(!fs.existsSync(path.join(root, file)), file)

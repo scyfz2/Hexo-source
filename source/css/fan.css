@@ -120,14 +120,110 @@ button[data-copy], .fan-share button, #local-search button { cursor: pointer; }
   #content-inner #recent-posts > .recent-post-item > .recent-post-info > .content { display: none; }
 }
 
-/* Waline and photo replies */
-[data-random-nick] { font: inherit; color: var(--anzhiyu-theme); margin-right: 6px; min-height: 32px; }
-[data-random-nick]:hover { text-decoration: underline; }
+/* Waline loads its own stylesheet after the theme. Scope the palette here
+   so replies, previews and popups also follow the current light/dark mode. */
+#waline-wrap {
+  --waline-font-size: 1rem;
+  --waline-color: var(--anzhiyu-fontcolor);
+  --waline-theme-color: var(--anzhiyu-theme);
+  --waline-active-color: var(--anzhiyu-theme);
+  --waline-badge-color: var(--anzhiyu-theme);
+  --waline-white: var(--anzhiyu-card-bg);
+  --waline-bg-color: var(--anzhiyu-card-bg);
+  --waline-bg-color-light: var(--anzhiyu-secondbg);
+  --waline-bg-color-hover: var(--anzhiyu-card-btn-bg);
+  --waline-border-color: var(--anzhiyu-card-border);
+  --waline-border: var(--style-border);
+  --waline-bq-color: var(--anzhiyu-card-border);
+  --waline-dark-grey: var(--anzhiyu-fontcolor);
+  --waline-light-grey: var(--anzhiyu-secondtext);
+  --waline-info-color: var(--anzhiyu-secondtext);
+  --waline-info-bg-color: var(--anzhiyu-secondbg);
+  --waline-info-font-size: .75rem;
+  --waline-disable-bg-color: var(--anzhiyu-secondbg);
+  --waline-disable-color: var(--anzhiyu-secondtext);
+  color: var(--waline-color);
+}
+#post-comment :is(button, input, textarea) { font-family: inherit; }
+#waline-wrap[aria-busy] { padding: 1rem 0; color: var(--anzhiyu-secondtext); }
+#waline-wrap > button { color: var(--anzhiyu-theme); cursor: pointer; }
+#post-comment :is(button, a, input, textarea):focus-visible {
+  outline: 2px solid var(--anzhiyu-theme); outline-offset: 2px;
+}
+[data-random-nick] {
+  font: inherit; color: var(--anzhiyu-theme); background: var(--anzhiyu-secondbg);
+  border-radius: 8px; padding-inline: .7rem; margin-right: 6px; min-height: 34px;
+}
+[data-random-nick]:hover { background: var(--anzhiyu-card-btn-bg); }
+#waline-wrap .wl-panel { min-width: 0; margin: .35rem 0 .5rem; border-radius: 12px; }
+#waline-wrap .wl-panel:focus-within { border-color: var(--anzhiyu-theme); }
+#waline-wrap .wl-close { top: -.625rem; inset-inline-end: .25rem; width: 2rem; height: 2rem; }
+#waline-wrap .wl-close-icon { display: block; margin: auto; color: var(--anzhiyu-secondtext); }
+#waline-wrap .wl-close-icon path + path { fill: var(--anzhiyu-card-bg); }
+#waline-wrap .wl-login-info { margin-inline-end: .75rem; }
+#waline-wrap .wl-header {
+  padding: 0; background: var(--anzhiyu-secondbg); border-bottom: var(--style-border);
+  border-radius: 11px 11px 0 0;
+}
+#waline-wrap .wl-header-item { min-width: 0; align-items: center; }
+#waline-wrap .wl-header label { padding: .65rem .5rem; font-size: .875rem; color: var(--anzhiyu-secondtext); }
+#waline-wrap .wl-input { min-width: 0; font-size: 1rem; padding: .5rem; }
+#waline-wrap .wl-input:focus { outline-offset: -2px; background: var(--anzhiyu-card-bg); border-radius: 8px; }
+#waline-wrap .wl-editor {
+  display: block; width: calc(100% - 1rem); min-height: 7.5rem; margin: .5rem;
+  padding: .5rem; font-size: 1rem; box-sizing: border-box;
+}
+#waline-wrap .wl-editor::placeholder { color: var(--anzhiyu-secondtext); }
+#waline-wrap .wl-editor:focus { background: var(--anzhiyu-card-bg); outline-offset: -2px; }
+#waline-wrap .wl-footer { gap: .5rem; align-items: center; margin: .5rem .75rem .75rem; }
+#waline-wrap :is(.wl-actions, .wl-info) { flex-wrap: wrap; row-gap: .5rem; }
+#waline-wrap .wl-action, #waline-wrap .wl-comment-actions button {
+  display: inline-flex; justify-content: center; align-items: center; gap: .2rem;
+  min-width: 34px; min-height: 34px; margin: 0; border-radius: 8px;
+}
+#waline-wrap :is(.wl-action:hover, .wl-action.active, .wl-comment-actions button:hover) {
+  background: var(--anzhiyu-secondbg); color: var(--anzhiyu-theme);
+}
+#waline-wrap :is(.wl-info, .wl-operation) .wl-btn {
+  box-sizing: border-box; min-height: 40px; padding: .5rem 1rem; border-radius: 10px;
+  font-size: .9rem; font-weight: 500;
+}
+#waline-wrap .wl-btn.primary:enabled:hover { filter: brightness(.92); }
+#waline-wrap .wl-preview { padding: .5rem 1rem; border-top: var(--style-border); }
+#waline-wrap .wl-preview > hr { display: none; }
+#waline-wrap :is(.wl-emoji-popup, .wl-gif-popup) {
+  inset-inline-start: 0; width: 100%; box-sizing: border-box; border-radius: 12px;
+  box-shadow: var(--anzhiyu-shadow-border);
+}
+#waline-wrap .wl-meta-head { padding: .5rem 0; flex-wrap: wrap; gap: .5rem; }
+#waline-wrap .wl-count { font-size: 1.1rem; white-space: nowrap; }
+#waline-wrap .wl-sort { display: flex; padding: .2rem; background: var(--anzhiyu-secondbg); border-radius: 10px; }
+#waline-wrap .wl-sort li { margin: 0; padding: .3rem .55rem; font-size: .8125rem; border-radius: 8px; }
+#waline-wrap .wl-sort :is(li.active, li:hover) { background: var(--anzhiyu-card-bg); color: var(--anzhiyu-theme); }
+#waline-wrap .wl-card-item { padding-inline: 0; }
+#waline-wrap .wl-quote { border-inline-start: var(--style-border); padding-inline-start: .5rem; }
+#waline-wrap .wl-head .wl-nick, #waline-wrap .wl-card .wl-content { font-size: .95rem; }
+#waline-wrap .wl-content.expand::before { background: linear-gradient(transparent, var(--anzhiyu-card-bg)); }
+#waline-wrap .wl-content.expand::after { background: var(--anzhiyu-card-bg); color: var(--anzhiyu-theme); }
+#waline-wrap .fan-comment-target { outline: 2px solid var(--anzhiyu-theme); outline-offset: 3px; border-radius: 8px; }
+@media (min-width: 581px) {
+  #waline-wrap .wl-header-item + .wl-header-item { border-inline-start: var(--style-border); }
+}
+@media (max-width: 580px) {
+  /* Leave room for the theme's floating controls. */
+  #waline-wrap .wl-meta-head, #waline-wrap .wl-comment-actions { padding-inline-end: 2rem; }
+  #waline-wrap .wl-header-item:not(:last-child) { border-bottom: var(--style-border); }
+  #waline-wrap .wl-actions { justify-content: space-between; max-width: 18rem; }
+  #waline-wrap .wl-info { flex: 1 1 100%; padding-inline-end: 1rem; }
+  #waline-wrap .wl-text-number { margin-inline-end: auto; }
+  #waline-wrap .wl-action { min-width: 40px; min-height: 40px; }
+}
+
+/* Photo replies */
 #album_detail button.album-reply { color: inherit; font: inherit; }
 #album_detail button.album-reply:hover { color: var(--anzhiyu-main); }
-[data-random-nick]:focus-visible, button.album-reply:focus-visible { outline: 2px solid var(--anzhiyu-theme); }
+button.album-reply:focus-visible { outline: 2px solid var(--anzhiyu-theme); }
 #album_detail .album-bottom button.album-reply { min-width: 44px; min-height: 44px; }
-#waline-wrap .fan-comment-target { outline: 2px solid var(--anzhiyu-main); outline-offset: 3px; border-radius: 8px; }
 
 /* Music player */
 .fan-open-player,.fan-player-close,.fan-player-status[hidden] {display:none}
