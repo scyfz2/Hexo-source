@@ -4,13 +4,13 @@
   description: 这里存放的是有关我自己的一些沙雕生活与有趣的事情。
   top_link: /album/
   top_btn_text: 返回
-  top_background: https://pic1.imgdb.cn/item/67af1cc9d0e0a243d4ff366c.jpg
-  cover: https://pic1.imgdb.cn/item/67af1cc9d0e0a243d4ff366c.jpg
+  top_background: /img/daily/team.jpg
+  cover: /img/daily/team.jpg
   album_list:
     - date: 2025-2-14
       content: 专业团队
       image:
-        - https://pic1.imgdb.cn/item/67af1cc9d0e0a243d4ff366c.jpg
+        - /img/daily/team.jpg
 
 - class_name: 赛博朋克2077
   path_name: /cyberpunk2077/

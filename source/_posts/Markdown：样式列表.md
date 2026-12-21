@@ -110,12 +110,12 @@ print("Hello, World!")
 
 ```markdown
 [百度](https://www.baidu.com)
-![图片示例](https://pic1.imgdb.cn/item/64eeb7c8661c6c8e5488e091.png)
+![图片示例](/img/posts/markdown/example.png)
 ```
 
 渲染效果：[百度](https://www.baidu.com)
 
-![图片示例](https://pic1.imgdb.cn/item/64eeb7c8661c6c8e5488e091.png)
+![图片示例](/img/posts/markdown/example.png)
 
 
 

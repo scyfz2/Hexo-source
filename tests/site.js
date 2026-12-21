@@ -35,6 +35,12 @@ for (const [name, { html, ids }] of routes) {
   assert(!/rm\.(copyPageUrl|rightMenuCommentText)|class="[^"]*reward|\/img\/(wechatpay|alipay)\.png/.test(html), name)
   assert(html.includes('src="/js/fan-search.js?v=') && ids.has('search-button'), name)
   assert(html.includes('href="/css/fan.css?v='), name)
+  // Check the real lazy-loaded source as well as the placeholder.
+  for (const [img] of html.matchAll(/<img\b[^>]*>/gi)) {
+    for (const [, src] of img.matchAll(/\s(?:src|data-lazy-src)=\s*["']([^"']+)["']/gi)) {
+      if (!src.startsWith('data:')) assert.equal(new URL(decode(src), base).origin, home.origin, name + ' → ' + src)
+    }
+  }
   assert(!/\/(?:rss|atom)\.xml|application\/(?:rss|atom)\+xml|class="fan-feed"/i.test(html), name)
   assert(html.includes(`<meta property="og:url" content="${base.href}">`), name)
   if (name !== '404.html' && !html.includes('name="robots" content="noindex"')) indexed.add(name)
@@ -88,6 +94,10 @@ assert.match(fortune.html, /<dialog id="fp-art" aria-labelledby="fp-art-title">/
 assert(!fortune.html.includes('/img/play/arcana/'))
 for (const file of ['fan-play.js', 'fan-signs.js']) assert(fs.existsSync(path.join(root, 'js', file)), file)
 for (const art of ['lake', 'stars', 'cyber-back', 'neon-city']) assert(read('img/play/' + art + '.svg').includes('<svg'), art)
+const daily = read('dailyPhoto/index.html')
+assert.match(daily, /class="album-content-img" href="\/img\/daily\//)
+assert.match(daily, /class="author-content [^"]*album single" style="background: url\(\/img\/daily\//)
+assert.match(read('index.html'), /<img class="g-status"[^>]*\s(?:data-lazy-src|src)=\s*"\/img\/avatar-status\.gif"/)
 const album = read('cyberpunk2077/index.html')
 const artKeys = new Set(Array.from(album.matchAll(/\/img\/play\/arcana\/([a-f0-9]{24})\.webp/g), m => m[1]))
 assert.equal(artKeys.size, 24)

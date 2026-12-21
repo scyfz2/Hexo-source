@@ -59,7 +59,7 @@ social:
 author_status:
   enable: true
   # 可以是任何图片，建议放表情包或者emoji图片，效果都很好，[表情包速查](https://emotion.xiaokang.me/)
-  statusImg: "https://bu.dusays.com/2021/01/15/3a52c830b19d1.gif"
+  statusImg: "/img/avatar-status.gif"
   skills:
     - 🤖️ 数码科技爱好者
     - 🔨 软件开发农民工

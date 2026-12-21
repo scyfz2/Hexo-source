@@ -162,7 +162,7 @@ Windows 10/11 自带**存储感知**功能，可定期清理临时文件、回�
 #### 1. 易我分区大师（EaseUS Partition Master）
 
 {% sitegroup %}
-{% site 易我分区大师, url=https://www.easeus.com.cn/chanpin-fenquzy.html, screenshot=https://pic1.imgdb.cn/item/694b5f58b65a54c49ff5651b.png, description=易我分区大师 %}
+{% site 易我分区大师, url=https://www.easeus.com.cn/chanpin-fenquzy.html, screenshot=/img/posts/disk/easeus.png, description=易我分区大师 %}
 {% endsitegroup %}
 
 这个适合小白但是愿意花钱的用户，淘宝买一个7天体验或者30天体验会员20-60元，下载之后他有教程引导。但是要花钱我就不推荐了。
@@ -170,23 +170,23 @@ Windows 10/11 自带**存储感知**功能，可定期清理临时文件、回�
 #### 1. Disk Genius
 
 {% sitegroup %}
-{% site Disk Genius, url=https://www.diskgenius.cn/download.php, screenshot=https://pic1.imgdb.cn/item/694b5f59b65a54c49ff5651d.png, description=Disk Genius %}
+{% site Disk Genius, url=https://www.diskgenius.cn/download.php, screenshot=/img/posts/disk/diskgenius.png, description=Disk Genius %}
 {% endsitegroup %}
 
 这个不花钱，选择下载免费版就行。注意不要下载到你需要扩容的盘！就是你要扩容C盘，就别下到C盘。要拆分D盘，也别放到D盘。
 
 ##### 1. 下载好之后，解压安装。会让你扫一个二维码关注公众号，关注一下。
-![图片](https://pic1.imgdb.cn/item/694b5f59b65a54c49ff5651d.png)
+![图片](/img/posts/disk/diskgenius.png)
 ##### 2. 使用之前，最好把别的软件关掉，微信什么的。打开，看到下面这个界面
-![图片](https://pic1.imgdb.cn/item/694b5f59b65a54c49ff56520.png)
+![图片](/img/posts/disk/overview.png)
 ##### 3. 选择“拆分分区”，输入你想C盘扩容的大小。（当然要比你当前的空余大小小。你不能一点不留）
-![图片](https://pic1.imgdb.cn/item/694b5f59b65a54c49ff5651c.png)
+![图片](/img/posts/disk/split.png)
 ##### 4. 拆分之后，会出现显示为新加卷的盘。你可以选择“删除分区”给他格式化为空闲区域。因为只有灰色的空闲区域能平移。
 
 ##### 5. 接下来我们进行平移，选择D盘的“调整分区大小”（你要是从E盘什么的拆分出去的就从E盘开始），把空闲区域拖动到前面，点击保存。
-![图片](https://pic1.imgdb.cn/item/694b5f59b65a54c49ff56521.png)
+![图片](/img/posts/disk/move.png)
 ##### 6. 一直平移，直到空闲区域在C盘边上，可以点击扩容，然后你发现C盘变大了，保存。
-![图片](https://pic1.imgdb.cn/item/694b6043b65a54c49ff56ced.png)
+![图片](/img/posts/disk/expand.png)
 ##### 7. 这样你就完成了扩容！
 
 
