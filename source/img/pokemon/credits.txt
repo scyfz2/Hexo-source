@@ -1,0 +1,5 @@
+Pokémon artwork from the official Pokédex
+https://www.pokemon.com/us/pokedex
+https://www.pokemon.com/static-assets/content-assets/cms2/img/pokedex/detail/{number}.png
+
+Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc.

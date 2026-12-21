@@ -2,7 +2,7 @@
   'use strict'
 
   const { server: serverURL, limit, minutes, avatars, version } = document.currentScript.dataset
-  const recentKey = 'fan-waline-recent-v2'
+  const recentKey = 'fan-waline-recent-v3'
   // The guestbook and this renamed article predate their current permalinks.
   // Read and write the original threads, and invert the mapping for links.
   const threads = new Map([
@@ -43,8 +43,9 @@
     root.setAttribute('aria-busy', 'true')
     root.textContent = '正在加载评论…'
     try {
-      const [{ init, openAvatar }] = await Promise.all([import(client + 'waline.js?v=' + version), loadStyle()])
+      const [{ init, openAvatar, showChoice }] = await Promise.all([import(client + 'waline.js?v=' + version), loadStyle()])
       if (view !== current || !root.isConnected) return
+      showChoice(root)
       view.openAvatar = openAvatar
       view.instance = init({
         el: root, serverURL, path: view.path, dark: 'html[data-theme="dark"]',
@@ -88,7 +89,7 @@
     row.querySelectorAll('a').forEach(a => { a.href = href.href })
     const avatar = row.querySelector('img')
     avatar.onerror = () => portraits.fallback(avatar, item)
-    avatar.src = portraits.avatarFor(item)
+    avatar.src = item.avatar
     const link = row.querySelector('.comment')
     const text = document.createElement('textarea')
     text.innerHTML = item.comment.replace(/<pre\b[^>]*>[\s\S]*?<\/pre>/gi, '[代码]')
@@ -104,17 +105,19 @@
   async function showRecent(list) {
     const key = recentKey
     try {
+      const portraits = await import(avatars)
       let rows
       try { rows = saveToLocal.get(key) } catch { /* Private browsing */ }
       if (!rows) {
         recentRequest ??= query({ type: 'recent', count: limit })
-          .then(items => items.map(({ url, objectId, nick, avatar, type, comment, time, insertedAt }) =>
-            ({ url, objectId, nick, avatar, type, comment, time, insertedAt })))
+          .then(items => items.map(item => {
+            const { url, objectId, nick, comment, time, insertedAt } = item
+            return { url, objectId, nick, avatar: portraits.avatarFor(item), comment, time, insertedAt }
+          }))
           .finally(() => { recentRequest = null })
         rows = await recentRequest
         try { saveToLocal.set(key, rows, Number(minutes) / 1440) } catch { /* Cache optional */ }
       }
-      const portraits = await import(avatars)
       if (!list.isConnected) return
       const items = rows.map(item => recentItem(item, portraits)).filter(Boolean)
       list.replaceChildren(...(items.length ? items : ['暂无评论']))

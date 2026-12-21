@@ -134,7 +134,36 @@ assert(waline.includes('fanPortraits.avatarFor(e.comment,wh.value)'))
 assert(waline.includes('fanPortraits.avatarFor(K(l))'))
 assert(waline.includes('export async function openAvatar('))
 assert(waline.includes('import("/js/fan-avatar-editor.js?v='))
-for (const file of ['fan-avatars', 'fan-animals', 'fan-avatar-editor']) assert(read('js/' + file + '.js').length > 0)
+for (const file of ['fan-avatars', 'fan-avatar-editor']) assert(read('js/' + file + '.js').length > 0)
+assert(waline.includes('fanPortraits.commentText(v.comment,n.edit,l.value.token)'))
+assert(waline.includes('fanPortraits.editText(n.edit)'))
+assert(read('js/fan-avatar-editor.js').includes('data-next'))
+// Load the self-contained browser module without changing the site's CommonJS mode.
+async function checkPortraits() {
+  const src = Buffer.from(read('js/fan-avatars.js')).toString('base64')
+  const avatars = await import('data:text/javascript;base64,' + src)
+  const { pokemon, avatarFor, editText, commentText } = avatars
+  assert.equal(new Set(pokemon.map(item => item.id)).size, 16)
+  const body = '你好\n\n> 引用'
+  const original = avatarFor({ nick: '匿名' })
+  const widget = { closest: () => null }
+  for (const item of pokemon) {
+    const png = fs.readFileSync(path.join(root, item.src))
+    assert.equal(png.toString('ascii', 1, 4), 'PNG', item.id)
+    assert.equal(png.readUInt32BE(16), png.readUInt32BE(20), item.id)
+    avatars.saveChoice(widget, item)
+    const guest = { nick: '匿名', orig: commentText(body) }
+    assert.equal(avatarFor(guest), item.src)
+    assert.equal(avatarFor({ nick: guest.nick }), original)
+    assert.equal(editText(guest), body)
+    assert.equal(commentText(body, guest, 'admin'), guest.orig)
+    assert.equal(commentText(body, null, 'member'), body)
+    assert.equal(avatarFor({ ...guest, type: 'administrator' }), '/img/avatar.jpg')
+    assert.equal(avatarFor({ type: 'guest', avatar: new URL(item.src, home).href }), item.src)
+  }
+  assert.equal(avatarFor({ nick: '匿名', orig: '<!--fan-avatar-v1:999-->\n\n' + body }), original)
+}
+checkPortraits().catch(error => { console.error(error.message); process.exitCode = 1 })
 const emoji = comments.match(/emoji: \['\/(vendor\/waline\/[^']+)'\]/)[1]
 const preset = JSON.parse(read(emoji + '/info.json'))
 for (const key of preset.items) assert(fs.existsSync(path.join(root, emoji, preset.prefix + key + '.' + preset.type)), key)

@@ -155,7 +155,12 @@ button[data-copy], .fan-share button, #local-search button { cursor: pointer; }
   border-radius: 8px; padding-inline: .7rem; margin-right: 6px; min-height: 34px;
 }
 :is([data-random-nick], [data-change-avatar]):hover { background: var(--anzhiyu-card-btn-bg); }
-#post-comment:has(.wl-login-info) [data-random-nick] { display: none; }
+[data-change-avatar] img { margin-right: 5px; vertical-align: middle; border-radius: 50%; }
+#post-comment:has(.wl-login-info) :is([data-random-nick], [data-change-avatar] img),
+[data-change-avatar] img[hidden] { display: none; }
+@media (max-width: 360px) {
+  #post-comment :is([data-random-nick], [data-change-avatar]) { padding-inline: .4rem; margin-right: 3px; }
+}
 .fan-avatar-dialog {
   position: fixed; inset: 0; margin: auto; padding: 24px;
   width: min(360px, calc(100vw - 32px)); box-sizing: border-box;
@@ -169,10 +174,16 @@ button[data-copy], .fan-share button, #local-search button { cursor: pointer; }
   display: block; margin: 20px auto 16px; object-fit: cover; border-radius: 50%;
   background: var(--anzhiyu-secondbg); box-shadow: 0 0 0 4px var(--anzhiyu-secondbg);
 }
-.fan-avatar-dialog :is(p, small, [role="status"]) {
+.fan-avatar-dialog :is(p, [role="status"]) {
   font-size: 14px; color: var(--anzhiyu-secondtext); line-height: 1.7; margin: 12px 0;
 }
-.fan-avatar-dialog small { display: block; text-wrap: balance; }
+.fan-avatar-dialog p { text-wrap: balance; margin: 14px 0 0; }
+.fan-avatar-row { display: flex; justify-content: center; align-items: center; gap: 16px; }
+.fan-avatar-row strong { color: inherit; font-size: 17px; }
+.fan-avatar-row [data-position] {
+  margin-inline-start: 8px; font-size: 13px; color: var(--anzhiyu-secondtext); font-variant-numeric: tabular-nums;
+}
+.fan-avatar-tools { margin-top: 12px; }
 .fan-avatar-dialog [role="status"] { color: var(--anzhiyu-theme); }
 .fan-avatar-dialog [role="status"]:empty, .fan-avatar-dialog [hidden] { display: none; }
 .fan-avatar-dialog button {
@@ -183,12 +194,25 @@ button[data-copy], .fan-share button, #local-search button { cursor: pointer; }
 .fan-avatar-dialog button:disabled { opacity: .55; cursor: default; }
 .fan-avatar-dialog button:enabled:hover { filter: brightness(.94); }
 .fan-avatar-dialog [data-reset] { background: transparent; color: var(--anzhiyu-secondtext); }
-.fan-avatar-dialog [data-pick] { color: var(--anzhiyu-theme); }
+.fan-avatar-dialog [data-pick], .fan-avatar-dialog [data-next] { color: var(--anzhiyu-theme); }
+.fan-avatar-dialog [data-next] {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 38px;
+  font-weight: 600; border-radius: 20px; background: var(--anzhiyu-theme-op);
+}
+.fan-avatar-dialog [data-login] { font-size: 14px; background: transparent; color: var(--anzhiyu-theme); }
+.fan-avatar-dialog [data-login]:not([hidden]) ~ footer { margin-top: 8px; }
 .fan-avatar-dialog footer { display: flex; gap: 10px; margin-top: 20px; }
 .fan-avatar-dialog [data-close] { flex: 1; }
 .fan-avatar-dialog [data-save] { flex: 2; color: #fff; background: #3959d9; }
 #console #card-newest-comments .thumbnail img { width: 32px; height: 32px; object-fit: cover; }
 #waline-wrap :is(.wl-user-avatar, .wl-login-nick img) { object-fit: cover; }
+/* Local Pokédex illustrations have a transparent canvas. */
+img[src^="/img/pokemon/"] { background-color: #e7e9ff; }
+img:is([src$="/025.png"], [src$="/054.png"], [src$="/175.png"], [src$="/052.png"])[src^="/img/pokemon/"] { background-color: #fff0bc; }
+img:is([src$="/004.png"], [src$="/037.png"], [src$="/133.png"], [src$="/149.png"])[src^="/img/pokemon/"] { background-color: #ffe2cb; }
+img:is([src$="/007.png"], [src$="/393.png"])[src^="/img/pokemon/"] { background-color: #d5eeff; }
+img:is([src$="/001.png"], [src$="/143.png"])[src^="/img/pokemon/"] { background-color: #d0f3e5; }
+img:is([src$="/039.png"], [src$="/151.png"], [src$="/132.png"])[src^="/img/pokemon/"] { background-color: #ffe0eb; }
 #waline-wrap .wl-panel { min-width: 0; margin: .35rem 0 .5rem; border-radius: 12px; }
 #waline-wrap .wl-panel:focus-within { border-color: var(--anzhiyu-theme); }
 #waline-wrap .wl-close { top: -.625rem; inset-inline-end: .25rem; width: 2rem; height: 2rem; }
